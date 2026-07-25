@@ -4,6 +4,7 @@ import AboutMeSection from "./Components/MainPage/AboutMeSection";
 import TechStackSection from "./Components/MainPage/TechStackSection";
 import { Separator } from "@heroui/react";
 import ProjectSection from "./Components/MainPage/ProjectSection";
+import WorkingExp from "./Components/MainPage/WorkingExp";
 
 export default function Home() {
   return (
@@ -13,6 +14,8 @@ export default function Home() {
       <Separator className="my-10" />
       <TechStackSection />
       <ProjectSection />
+      <Separator className="my-10" />
+      <WorkingExp />
     </div>
   );
 }
