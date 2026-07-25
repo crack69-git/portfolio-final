@@ -5,9 +5,11 @@ import { AiFillHtml5 } from "react-icons/ai";
 import { FaDatabase, FaGitAlt, FaNodeJs, FaReact } from "react-icons/fa";
 import { IoLogoJavascript } from "react-icons/io";
 import { RiNextjsFill, RiNodejsLine, RiTailwindCssFill } from "react-icons/ri";
-import { SiExpress, SiMongodb } from "react-icons/si";
+import { SiBetterauth, SiExpress, SiMongodb } from "react-icons/si";
 import { VscDeveloperTools, VscVscode } from "react-icons/vsc";
 import BorderGlow from "../ReactBits/BorderGlow";
+import { MdOutlineSecurity } from "react-icons/md";
+import { BsFiletypeJson } from "react-icons/bs";
 
 const TechStackSection = () => {
   return (
@@ -39,7 +41,7 @@ const TechStackSection = () => {
               colors={["#c084fc", "#f472b6", "#38bdf8"]}
             >
               <div style={{ padding: "2em" }}>
-                <div>
+                <div className="flex flex-wrap gap-2">
                   <Chip color="accent">
                     <AiFillHtml5 />
                     HTML
@@ -77,7 +79,7 @@ const TechStackSection = () => {
               colors={["#c084fc", "#f472b6", "#38bdf8"]}
             >
               <div style={{ padding: "2em" }}>
-                <div>
+                <div className="flex flex-wrap gap-2">
                   <Chip color="warning">
                     <RiNodejsLine />
                     Node.js
@@ -107,7 +109,7 @@ const TechStackSection = () => {
               colors={["#c084fc", "#f472b6", "#38bdf8"]}
             >
               <div style={{ padding: "2em" }}>
-                <div>
+                <div className="flex flex-wrap gap-2">
                   <Chip color="accent">
                     <SiMongodb />
                     MongoDB
@@ -137,7 +139,7 @@ const TechStackSection = () => {
               colors={["#c084fc", "#f472b6", "#38bdf8"]}
             >
               <div style={{ padding: "2em" }}>
-                <div>
+                <div className="flex flex-wrap gap-2">
                   <Chip color="success">
                     <RiTailwindCssFill />
                     Tailwind CSS
@@ -149,6 +151,36 @@ const TechStackSection = () => {
                   <Chip color="success">
                     <FaGitAlt />
                     Git
+                  </Chip>
+                </div>
+              </div>
+            </BorderGlow>
+          </div>
+          <div>
+            <p className="flex items-center gap-2 text-lg font-semibold mb-2">
+              <MdOutlineSecurity />
+              Security & Authentication
+            </p>
+            <BorderGlow
+              edgeSensitivity={14}
+              glowColor="40 80 80"
+              backgroundColor="#120F17"
+              borderRadius={37}
+              glowRadius={60}
+              glowIntensity={0.8}
+              coneSpread={35}
+              animated
+              colors={["#c084fc", "#f472b6", "#38bdf8"]}
+            >
+              <div style={{ padding: "2em" }}>
+                <div className="flex flex-wrap gap-2">
+                  <Chip color="danger">
+                    <SiBetterauth />
+                    BetterAuth
+                  </Chip>
+                  <Chip color="danger">
+                    <BsFiletypeJson />
+                    JWT
                   </Chip>
                 </div>
               </div>
