@@ -5,9 +5,9 @@ export default function StatsCard() {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 bg-slate-800 border border-gray-600 shadow rounded-lg p-6 mt-5">
       <div className="flex items-center space-x-4">
         <div>
-          <p className="text-sm font-medium text-white">Total Likes</p>
-          <p className="text-2xl font-bold text-gray-300">25.6K</p>
-          <p className="text-xs text-green-400">21% more than last month</p>
+          <p className="text-sm font-medium text-white">Total Projects</p>
+          <p className="text-2xl font-bold text-gray-300">1</p>
+          {/* <p className="text-xs text-green-400">21% more than last month</p> */}
         </div>
       </div>
 
@@ -15,7 +15,7 @@ export default function StatsCard() {
         <div>
           <p className="text-sm font-medium text-white">Page Views</p>
           <p className="text-2xl font-bold text-gray-300">2.6M</p>
-          <p className="text-xs text-green-400">21% more than last month</p>
+          {/* <p className="text-xs text-green-400">21% more than last month</p> */}
         </div>
       </div>
 
@@ -23,7 +23,7 @@ export default function StatsCard() {
         <div>
           <p className="text-sm font-medium text-white">Tasks Done</p>
           <p className="text-2xl font-bold text-gray-300">86%</p>
-          <p className="text-xs text-red-400">31 tasks remaining</p>
+          {/* <p className="text-xs text-red-400">31 tasks remaining</p> */}
         </div>
       </div>
     </div>

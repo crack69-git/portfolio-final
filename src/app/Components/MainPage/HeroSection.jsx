@@ -1,39 +1,67 @@
 import React from "react";
 import LottieAnimation from "../LottieAnimation/LottieAnimation";
-import { FaPhoneVolume } from "react-icons/fa";
+import { FaLinkedin, FaPhoneVolume, FaWhatsappSquare } from "react-icons/fa";
 import { BiLogoGmail } from "react-icons/bi";
+import Link from "next/link";
+import { Chip, Separator } from "@heroui/react";
 
 const HeroSection = () => {
   return (
-    <div className="w-11/12 mx-auto  flex justify-center items-center border-b-2 gap-5">
+    <div className="w-11/12 mx-auto flex justify-center items-center border-b-2 gap-5">
       <div>
+        <Chip
+          size="lg"
+          variant="flat"
+          color="primary"
+          className="mb-5 relative"
+        >
+          <span className="absolute left-2 top-1.5 flex h-4 w-4 ">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
+            <span className="relative inline-flex h-4 w-4 rounded-full border-2 border-background bg-success" />
+          </span>
+          <span className="ml-5">Open for Work Opportunities</span>
+        </Chip>
         <h2 className="text-9xl leading-20 font-bold">
           Welcome<br></br>
           <span className="text-8xl">To My Portfolio</span>
         </h2>
-        <p className="text-lg text-gray-400 text-justify mt-4 w-4/5">
-          I am a passionate developer with a love for creating beautiful and
-          functional web applications. Bringing ideas to life through code is
-          what drives me, and I am always eager to learn and explore new
-          technologies. My goal is to build user-friendly experiences that make
-          a positive impact on people's lives. With a strong foundation in web
-          development and a keen eye for design, I strive to deliver
-          high-quality solutions that exceed expectations.
-        </p>
-        <div className="flex flex-col  gap-4  text-lg mt-8 leading-0.5">
+        <div className="flex flex-wrap items-center gap-1 text-lg mt-8 ">
+          <p>Computer Science & Engineering student</p>
+          <Separator orientation="vertical" className=" mx-3 bg-gray-400" />
+          <p>MERN Stack Developer</p>
+          <Separator orientation="vertical" className=" mx-3 bg-gray-400" />
+          <p>Competitive Programmer</p>
+          <Separator orientation="vertical" className=" mx-3 bg-gray-400" />
+          <p>Enthusiast in Full-Stack Development</p>
+        </div>
+        <div className="flex flex-col  gap-1  text-lg mt-8 leading-0.5">
           <div className="flex items-center gap-2">
-            <p className="flex items-center gap-1 text-lg">
+            <p className="flex items-center gap-3 text-lg">
               <BiLogoGmail />
               Gmail:{" "}
             </p>
             <p>tanchangyaashutosh0356@gmail.com</p>
           </div>
           <div className="flex items-center gap-2">
-            <p className="flex items-center gap-1 text-lg">
-              <FaPhoneVolume />
-              Phone:{" "}
+            <p className="flex items-center gap-3 text-lg">
+              <FaWhatsappSquare />
+              Whatsapp:{" "}
             </p>
             <p>+91 9876543210</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <p className="flex items-center gap-3 text-lg">
+              <FaLinkedin />
+              LinkedIn:{" "}
+            </p>
+            <Link
+              href="https://www.linkedin.com/in/ashutoshtanchangya/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-300 underline"
+            >
+              https://www.linkedin.com/in/ashutoshtanchangya/
+            </Link>
           </div>
         </div>
       </div>

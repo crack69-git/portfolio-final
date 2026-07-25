@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavbarSection from "./Components/MainPage/NavbarSection";
-
+import "animate.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
