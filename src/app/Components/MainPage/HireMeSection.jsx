@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Card, Avatar, Button, Chip, Link } from "@heroui/react";
+import { PopoverBasic } from "./PopOverSection";
 
 export default function HireMeBanner() {
   return (
@@ -67,31 +68,8 @@ export default function HireMeBanner() {
           </div>
 
           {/* Action CTAs */}
-          <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-auto min-w-[140px]">
-            <Button
-              as={Link}
-              href="mailto:toshashu00789@gmail.com"
-              color="primary"
-              variant="secondary"
-              className="w-full font-semibold text-white"
-              startContent={
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
-                  />
-                </svg>
-              }
-            >
-              Get in Touch
-            </Button>
+          <div className="flex flex-col justify-center items-center  gap-2.5 w-full md:w-auto min-w-[140px]">
+            <PopoverBasic />
 
             <Button
               as={Link}

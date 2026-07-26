@@ -1,5 +1,6 @@
 import { Button, Card, CloseButton, Tabs } from "@heroui/react";
 import React from "react";
+import { MdOutlinePreview } from "react-icons/md";
 
 const ToogleCertificate = () => {
   return (
@@ -36,22 +37,24 @@ const ToogleCertificate = () => {
               </div>
               <div className="flex flex-1 flex-col gap-3">
                 <Card.Header className="gap-1 text-left">
-                  <Card.Title className="">Become an ACME Creator!</Card.Title>
-                  <Card.Description>
-                    Lorem ipsum dolor sit amet consectetur. Sed arcu donec id
-                    aliquam dolor sed amet faucibus etiam.
-                  </Card.Description>
+                  <Card.Title className="">
+                    Higher Secondary Certificate (HSC)
+                  </Card.Title>
+                  <Card.Description>Session: 2021 - 2022</Card.Description>
                 </Card.Header>
                 <Card.Footer className="mt-auto flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex flex-col">
-                    <span className="text-sm font-medium text-foreground">
-                      Only 10 spots
+                  <div className="flex  flex-col">
+                    <span className="text-sm font-medium text-foreground text-start">
+                      GPA: 4.08 / 5.00
                     </span>
                     <span className="text-xs text-muted">
-                      Submission ends Oct 10.
+                      Khagrachari Govt. College
                     </span>
                   </div>
-                  <Button className="w-full sm:w-auto">Download Now</Button>
+                  <Button className="w-full sm:w-auto">
+                    <MdOutlinePreview />
+                    View
+                  </Button>
                 </Card.Footer>
               </div>
             </Card>
