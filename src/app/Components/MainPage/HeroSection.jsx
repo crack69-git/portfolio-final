@@ -7,7 +7,7 @@ import { Chip, Separator } from "@heroui/react";
 
 const HeroSection = () => {
   return (
-    <div className="w-11/12 mx-auto flex justify-center items-center border-b-2 gap-5">
+    <div className="w-11/12 mx-auto flex max-[1220px]:flex-col flex-row justify-center items-center border-b-2 gap-5">
       <div>
         <Chip
           size="lg"
@@ -21,11 +21,13 @@ const HeroSection = () => {
           </span>
           <span className="ml-5">Open for Work Opportunities</span>
         </Chip>
-        <h2 className="text-9xl leading-20 font-bold">
+        <h2 className="max-lg:text-center text-6xl md:text-8xl lg:text-9xl max-sm:leading-10 leading-20 font-bold">
           Welcome<br></br>
-          <span className="text-8xl">To My Portfolio</span>
+          <span className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl">
+            To My Portfolio
+          </span>
         </h2>
-        <div className="flex flex-wrap items-center gap-1 text-lg mt-8 ">
+        <div className="flex flex-wrap max-lg:justify-center items-center gap-1 text-lg mt-8 ">
           <p>Computer Science & Engineering student</p>
           <Separator orientation="vertical" className=" mx-3 bg-gray-400" />
           <p>MERN Stack Developer</p>
@@ -34,8 +36,8 @@ const HeroSection = () => {
           <Separator orientation="vertical" className=" mx-3 bg-gray-400" />
           <p>Enthusiast in Full-Stack Development</p>
         </div>
-        <div className="flex flex-col  gap-1  text-lg mt-8 leading-0.5">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col max-lg:justify-center sm:items-center gap-1  text-lg mt-8">
+          <div className="flex flex-wrap items-center gap-2 max-sm:mb-3 leading-0.5">
             <p className="flex items-center gap-3 text-lg">
               <BiLogoGmail />
               Gmail:{" "}
@@ -49,8 +51,8 @@ const HeroSection = () => {
             </p>
             <p>+91 9876543210</p>
           </div>
-          <div className="flex items-center gap-2">
-            <p className="flex items-center gap-3 text-lg">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="flex  items-center gap-3 text-lg">
               <FaLinkedin />
               LinkedIn:{" "}
             </p>
@@ -60,7 +62,7 @@ const HeroSection = () => {
               rel="noopener noreferrer"
               className="text-blue-300 underline"
             >
-              https://www.linkedin.com/in/ashutoshtanchangya/
+              Ashutosh Tanchangya
             </Link>
           </div>
         </div>

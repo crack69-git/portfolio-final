@@ -28,7 +28,7 @@ const NavbarSection = () => {
   );
   return (
     <div className="border w-11/12 mx-auto mt-4 p-4 bg-mist-900 rounded-lg shadow-md">
-      <div className=" flex justify-between items-center ">
+      <div className=" flex flex-wrap gap-3  justify-between items-center ">
         <div className="flex gap-4 items-center">
           <div className="min-[1120px]:hidden">
             <DrawerSection />

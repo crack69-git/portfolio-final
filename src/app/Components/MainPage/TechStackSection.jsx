@@ -17,13 +17,16 @@ const TechStackSection = () => {
       <div className="mt-10 w-11/12 mx-auto">
         <div className="text-center">
           <h2 className="text-4xl font-semibold mb-3">Tech Stack</h2>
-          <p className="w-3/5 mx-auto text-lg leading-4 text-gray-300 mb-10">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Atque
-            commodi excepturi doloremque iusto enim harum earum vel quasi ipsam
-            corrupti!
+          <p className="max-sm:w-11/12 w-3/5 mx-auto text-lg leading-4 text-gray-300 mb-10">
+            This is a showcase of the technologies and tools I use to build
+            modern web applications. From frontend frameworks to backend
+            solutions, I leverage a diverse set of skills to create efficient
+            and scalable applications. Each technology in my stack has been
+            carefully selected to ensure optimal performance, maintainability,
+            and user experience.
           </p>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           <div>
             <p className="flex items-center gap-2 text-lg font-semibold mb-2">
               <FaReact />
@@ -40,7 +43,7 @@ const TechStackSection = () => {
               animated
               colors={["#c084fc", "#f472b6", "#38bdf8"]}
             >
-              <div style={{ padding: "2em" }}>
+              <div style={{ padding: "15px" }}>
                 <div className="flex flex-wrap gap-2">
                   <Chip color="accent">
                     <AiFillHtml5 />
@@ -78,7 +81,7 @@ const TechStackSection = () => {
               animated
               colors={["#c084fc", "#f472b6", "#38bdf8"]}
             >
-              <div style={{ padding: "2em" }}>
+              <div style={{ padding: "15px" }}>
                 <div className="flex flex-wrap gap-2">
                   <Chip color="warning">
                     <RiNodejsLine />
@@ -108,7 +111,7 @@ const TechStackSection = () => {
               animated
               colors={["#c084fc", "#f472b6", "#38bdf8"]}
             >
-              <div style={{ padding: "2em" }}>
+              <div style={{ padding: "15px" }}>
                 <div className="flex flex-wrap gap-2">
                   <Chip color="accent">
                     <SiMongodb />
@@ -138,7 +141,7 @@ const TechStackSection = () => {
               animated
               colors={["#c084fc", "#f472b6", "#38bdf8"]}
             >
-              <div style={{ padding: "2em" }}>
+              <div style={{ padding: "15px" }}>
                 <div className="flex flex-wrap gap-2">
                   <Chip color="success">
                     <RiTailwindCssFill />
@@ -172,7 +175,7 @@ const TechStackSection = () => {
               animated
               colors={["#c084fc", "#f472b6", "#38bdf8"]}
             >
-              <div style={{ padding: "2em" }}>
+              <div style={{ padding: "15px" }}>
                 <div className="flex flex-wrap gap-2">
                   <Chip color="danger">
                     <SiBetterauth />

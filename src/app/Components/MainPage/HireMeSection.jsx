@@ -3,6 +3,7 @@
 import React from "react";
 import { Card, Avatar, Button, Chip, Link } from "@heroui/react";
 import { PopoverBasic } from "./PopOverSection";
+import { FaTruckArrowRight } from "react-icons/fa6";
 
 export default function HireMeBanner() {
   return (
@@ -56,13 +57,13 @@ export default function HireMeBanner() {
                 Next.js
               </Chip>
               <Chip size="sm" variant="flat" color="primary">
-                TypeScript
+                Express.js
               </Chip>
               <Chip size="sm" variant="flat" color="primary">
-                HeroUI
+                JWT
               </Chip>
               <Chip size="sm" variant="flat" color="primary">
-                Tailwind
+                MongoDB
               </Chip>
             </div>
           </div>
@@ -78,7 +79,8 @@ export default function HireMeBanner() {
               color="default"
               className="w-full font-semibold"
             >
-              View Work
+              <FaTruckArrowRight />
+              Hire Me
             </Button>
           </div>
         </div>

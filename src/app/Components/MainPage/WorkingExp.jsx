@@ -4,13 +4,13 @@ import { Card, CardHeader } from "@heroui/react";
 
 const WorkingExp = () => {
   return (
-    <div className="my-10 flex items-center justify-center gap-5">
+    <div className="w-11/12 mx-auto y-10 flex max-sm:flex-col items-center justify-center gap-5">
       <div>
-        <h2 className="text-5xl font-semibold">
+        <h2 className="text-5xl font-semibold text-center">
           Working<br></br> Experience
         </h2>
       </div>
-      <div className="w-1/2 text-lg">
+      <div className="max-sm:w-11/12 max-lg:w-11/12 w-1/2 text-lg">
         <Card className="max-w-md mx-auto shadow-lg">
           <CardHeader className="flex flex-col items-start gap-1">
             <h2 className="text-xl font-semibold">

@@ -7,7 +7,7 @@ import { SiBetterauth, SiExpress, SiMongodb } from "react-icons/si";
 import StatsCard from "./StatSection";
 const AboutMeSection = () => {
   return (
-    <div className="w-4/5  mx-auto flex flex-row-reverse mt-10 p-10 gap-5  bg-[#e0f2fe]/10 backdrop-blur-md mb-5 rounded-2xl shadow-lg items-center ">
+    <div className="w-4/5  mx-auto flex max-[960px]:flex-col flex-row-reverse mt-10 p-10 gap-5  bg-[#e0f2fe]/10 backdrop-blur-md mb-5 rounded-2xl shadow-lg items-center ">
       <Image
         src={profile}
         alt="profile"
@@ -16,9 +16,9 @@ const AboutMeSection = () => {
         className="rounded-lg border"
       />
 
-      <div className="w-3/5 mx-auto">
+      <div className="max-[960px]:w-11/12 w-3/5 mx-auto">
         <h2 className="text-4xl font-bold mb-4">About Me</h2>
-        <p className="text-lg text-gray-300 text-justify">
+        <p className="max-sm:text-[16px] text-justify text-lg text-gray-300 ">
           I am a passionate developer with a love for creating beautiful and
           functional web applications. Bringing ideas to life through code is
           what drives me, and I am always eager to learn and explore new
@@ -27,12 +27,10 @@ const AboutMeSection = () => {
           development and a keen eye for design, I strive to deliver
           high-quality solutions that exceed expectations.
         </p>
-        <h2 className="text-lg font-bold mt-4 my-2">Core Skills:</h2>
-        <div className="flex flex-wrap gap-2 mt-2">
-          <span className="bg-blue-500 text-white px-3 py-1 rounded-full flex items-center gap-1">
-            <DiJavascript />
-            JavaScript
-          </span>
+        <h2 className="max-sm:text-[16px] text-lg font-bold mt-4 my-2">
+          Core Skills:
+        </h2>
+        <div className="max-sm:text-[14px] flex flex-wrap gap-2 mt-2">
           <span className="bg-blue-500 text-white px-3 py-1 rounded-full flex items-center gap-1">
             <RiNextjsFill />
             Next.js

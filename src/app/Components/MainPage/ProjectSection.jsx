@@ -10,7 +10,9 @@ const ProjectSection = () => {
     <div className="w-11/12 mx-auto">
       <h2 className="text-4xl font-semibold">My Project</h2>
       <div className="flex justify-between items-center mb-5">
-        <p className="text-lg">This are the Projects that I have worked on.</p>
+        <p className="text-lg max-sm:w-2/3">
+          This are the Projects that I have worked on.
+        </p>
         <p className="text-lg underline hover:underline-offset-2 cursor-pointer min-w-20">
           View All
         </p>

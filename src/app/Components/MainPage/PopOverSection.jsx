@@ -2,12 +2,14 @@ import { Button, Chip, Popover } from "@heroui/react";
 import { BiLogoGmail } from "react-icons/bi";
 import { FaFacebookF, FaLinkedinIn } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+import { MdConnectWithoutContact } from "react-icons/md";
 
 export function PopoverBasic() {
   return (
     <div className="flex items-center gap-4">
       <Popover>
         <Button variant="secondary" className="text-white min-w-fit w-72">
+          <MdConnectWithoutContact />
           Get in touch
         </Button>
         <Popover.Content className="max-w-64">

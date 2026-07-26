@@ -4,11 +4,10 @@ import { GraduationCap } from "lucide-react";
 
 const EducationQualification = () => {
   return (
-    <div className="border w-3/5 mx-auto bg-mist-800 rounded-lg">
+    <div className="border max-sm:w-11/12 w-3/5 mx-auto bg-mist-800 rounded-lg">
       <div className="flex flex-col items-center justify-center gap-8 py-16">
         <div>
-          <h2 className="text-4xl font-bold flex items-center gap-4 ">
-            <GraduationCap className="w-20 h-20" />
+          <h2 className="text-2xl sm:text-3xl md:text-4xl text-center font-bold flex items-center justify-center gap-4 ">
             Education Qualification
           </h2>
         </div>
