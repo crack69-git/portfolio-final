@@ -2,6 +2,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import NavbarSection from "./Components/MainPage/NavbarSection";
 import "animate.css";
+import FooterSection from "./Components/MainPage/footerSection";
+import { Bounce, ToastContainer } from "react-toastify";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -29,6 +31,20 @@ export default function RootLayout({ children }) {
         <NavbarSection />
 
         <main className="flex-grow">{children}</main>
+        <FooterSection />
+        <ToastContainer
+          position="top-center"
+          autoClose={1000}
+          hideProgressBar={false}
+          newestOnTop
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss={false}
+          draggable
+          pauseOnHover={false}
+          theme="dark"
+          transition={Bounce}
+        />
       </body>
     </html>
   );

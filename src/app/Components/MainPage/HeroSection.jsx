@@ -7,7 +7,7 @@ import { Chip, Separator } from "@heroui/react";
 
 const HeroSection = () => {
   return (
-    <div className="w-11/12 mx-auto flex max-[1220px]:flex-col flex-row justify-center items-center border-b-2 gap-5">
+    <div className="w-11/12 mx-auto flex max-[1220px]:flex-col-reverse flex-row justify-center items-center border-b-2 gap-5">
       <div>
         <Chip
           size="lg"
@@ -36,7 +36,7 @@ const HeroSection = () => {
           <Separator orientation="vertical" className=" mx-3 bg-gray-400" />
           <p>Enthusiast in Full-Stack Development</p>
         </div>
-        <div className="flex flex-col max-lg:justify-center sm:items-center gap-1  text-lg mt-8">
+        <div className="flex flex-col max-md:justify-center max-md:items-center gap-1  text-lg mt-8">
           <div className="flex flex-wrap items-center gap-2 max-sm:mb-3 leading-0.5">
             <p className="flex items-center gap-3 text-lg">
               <BiLogoGmail />

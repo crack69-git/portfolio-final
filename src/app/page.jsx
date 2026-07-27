@@ -8,7 +8,6 @@ import WorkingExp from "./Components/MainPage/WorkingExp";
 import CertificationSection from "./Components/MainPage/CertificationSection";
 import EducationQualification from "./Components/MainPage/EducationQualification";
 import HireMeSection from "./Components/MainPage/HireMeSection";
-import FooterSection from "./Components/MainPage/footerSection";
 
 export default function Home() {
   return (
@@ -25,7 +24,6 @@ export default function Home() {
       <Separator className="my-10" />
       <CertificationSection />
       <HireMeSection></HireMeSection>
-      <FooterSection></FooterSection>
     </div>
   );
 }
