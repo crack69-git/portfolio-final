@@ -22,6 +22,11 @@ const AdminDrawer = () => {
           <Label>Post Tech Stack</Label>
         </Link>
       </Dropdown.Item>
+      <Dropdown.Item id="post-project" textValue="Post Project">
+        <Link href="/authentication/admin/dashboard/post-project">
+          <Label>Post Project</Label>
+        </Link>
+      </Dropdown.Item>
       <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
         <Label>Delete file</Label>
       </Dropdown.Item>

@@ -1,0 +1,109 @@
+import { ListBox, Modal } from "@heroui/react";
+import React from "react";
+import { FaPlus } from "react-icons/fa";
+import { Check } from "@gravity-ui/icons";
+import {
+  Button,
+  FieldError,
+  Form,
+  Input,
+  Label,
+  TextField,
+  Select,
+} from "@heroui/react";
+import { Rating } from "@mui/material";
+const PostTechModal = () => {
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const data = Object.fromEntries(formData.entries());
+    console.log(data);
+  };
+  return (
+    <Modal>
+      <Button variant="secondary">
+        <FaPlus />
+        Add Tech Stack
+      </Button>
+      <Modal.Backdrop>
+        <Modal.Container>
+          <Modal.Dialog className="sm:max-w-[360px]">
+            <Modal.CloseTrigger />
+            <Modal.Header>
+              <Modal.Heading>Add Stack</Modal.Heading>
+            </Modal.Header>
+            <Modal.Body>
+              <Form className="flex w-full flex-col gap-4" onSubmit={onSubmit}>
+                <TextField isRequired name="stackName" type="text">
+                  <Label>Stack Name</Label>
+                  <Input
+                    placeholder="eg: Javascript"
+                    className="border border-gray-700"
+                  />
+                  <FieldError />
+                </TextField>
+                <TextField isRequired type="text">
+                  <Label>Experience</Label>
+                  <Rating
+                    name="experience"
+                    defaultValue={2.5}
+                    precision={0.5}
+                    className="bg-gray-500 p-2 rounded-2xl"
+                  />
+                  <FieldError />
+                </TextField>
+                <Select
+                  isRequired
+                  name="properties"
+                  className="w-full"
+                  placeholder="Select one"
+                >
+                  <Label>Propertise</Label>
+                  <Select.Trigger>
+                    <Select.Value />
+                    <Select.Indicator />
+                  </Select.Trigger>
+                  <Select.Popover>
+                    <ListBox>
+                      <ListBox.Item id="frontend" textValue="Frontend">
+                        Frontend
+                        <ListBox.ItemIndicator />
+                      </ListBox.Item>
+                      <ListBox.Item id="backend" textValue="Backend">
+                        Backend
+                        <ListBox.ItemIndicator />
+                      </ListBox.Item>
+                      <ListBox.Item id="database" textValue="Database">
+                        Database
+                        <ListBox.ItemIndicator />
+                      </ListBox.Item>
+                      <ListBox.Item id="security" textValue="Security">
+                        Security
+                        <ListBox.ItemIndicator />
+                      </ListBox.Item>
+                      <ListBox.Item id="others" textValue="Others">
+                        Others
+                        <ListBox.ItemIndicator />
+                      </ListBox.Item>
+                    </ListBox>
+                  </Select.Popover>
+                </Select>
+                <div className="flex gap-2">
+                  <Button type="submit">
+                    <Check />
+                    Post
+                  </Button>
+                  <Button type="reset" variant="secondary">
+                    Reset
+                  </Button>
+                </div>
+              </Form>
+            </Modal.Body>
+          </Modal.Dialog>
+        </Modal.Container>
+      </Modal.Backdrop>
+    </Modal>
+  );
+};
+
+export default PostTechModal;

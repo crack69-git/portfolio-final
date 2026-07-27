@@ -1,4 +1,5 @@
 "use client";
+import PostTechModal from "@/app/Components/AdminSection/PostTechModal";
 import { Check } from "@gravity-ui/icons";
 import {
   Button,
@@ -9,6 +10,7 @@ import {
   ListBox,
   TextArea,
   TextField,
+  Table,
 } from "@heroui/react";
 import React from "react";
 
@@ -19,128 +21,49 @@ const PostAboutMe = () => {
     const data = Object.fromEntries(formData.entries());
     console.log(data);
   };
-  const frontend = (
-    <>
-      <ListBox.Item id="html" textValue="HTML">
-        HTML
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
 
-      <ListBox.Item id="css" textValue="CSS">
-        CSS
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="javascript" textValue="JavaScript">
-        JavaScript
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="typescript" textValue="TypeScript">
-        TypeScript
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="react" textValue="React">
-        React
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="nextjs" textValue="Next.js">
-        Next.js
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="vuejs" textValue="Vue.js">
-        Vue.js
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="angular" textValue="Angular">
-        Angular
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="tailwindcss" textValue="Tailwind CSS">
-        Tailwind CSS
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="bootstrap" textValue="Bootstrap">
-        Bootstrap
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="sass" textValue="Sass">
-        Sass
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="materialui" textValue="Material UI">
-        Material UI
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="heroui" textValue="HeroUI">
-        HeroUI
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="redux" textValue="Redux">
-        Redux
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="zustand" textValue="Zustand">
-        Zustand
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="framer-motion" textValue="Framer Motion">
-        Framer Motion
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-
-      <ListBox.Item id="threejs" textValue="Three.js">
-        Three.js
-        <ListBox.ItemIndicator />
-      </ListBox.Item>
-    </>
-  );
   return (
     <div>
-      <h1 className="text-3xl font-semibold mb-5">Post Tech Stack</h1>
-      <Form className="grid grid-cols-2 gap-4" onSubmit={onSubmit}>
-        <TextField name="name" type="text" className="col-span-2 ">
-          <Label>Name</Label>
-          <Input placeholder="John Doe" className="border border-gray-600" />
-        </TextField>
-        <Select
-          name="frontend"
-          id="frontend"
-          className="w-full col-span-2"
-          placeholder="Select frontend technologies"
-          selectionMode="multiple"
-        >
-          <Label>Frontend</Label>
-          <Select.Trigger>
-            <Select.Value />
-            <Select.Indicator />
-          </Select.Trigger>
-          <Select.Popover>
-            <ListBox selectionMode="multiple">{frontend}</ListBox>
-          </Select.Popover>
-        </Select>
-        <div className="flex gap-2">
-          <Button type="submit">
-            <Check />
-            Submit
-          </Button>
-          <Button type="reset" variant="secondary">
-            Reset
-          </Button>
-        </div>
-      </Form>
+      <h1 className="text-3xl font-semibold mb-5">Tech Stack</h1>
+      <PostTechModal />
+      <Table variant="secondary" className="my-10">
+        <Table.ScrollContainer>
+          <Table.Content aria-label="Team members" className="min-w-[600px]">
+            <Table.Header>
+              <Table.Column isRowHeader>Name</Table.Column>
+              <Table.Column>Role</Table.Column>
+              <Table.Column>Status</Table.Column>
+              <Table.Column>Email</Table.Column>
+            </Table.Header>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>Kate Moore</Table.Cell>
+                <Table.Cell>CEO</Table.Cell>
+                <Table.Cell>Active</Table.Cell>
+                <Table.Cell>kate@acme.com</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>John Smith</Table.Cell>
+                <Table.Cell>CTO</Table.Cell>
+                <Table.Cell>Active</Table.Cell>
+                <Table.Cell>john@acme.com</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Sara Johnson</Table.Cell>
+                <Table.Cell>CMO</Table.Cell>
+                <Table.Cell>On Leave</Table.Cell>
+                <Table.Cell>sara@acme.com</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Michael Brown</Table.Cell>
+                <Table.Cell>CFO</Table.Cell>
+                <Table.Cell>Active</Table.Cell>
+                <Table.Cell>michael@acme.com</Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table.Content>
+        </Table.ScrollContainer>
+      </Table>
     </div>
   );
 };
