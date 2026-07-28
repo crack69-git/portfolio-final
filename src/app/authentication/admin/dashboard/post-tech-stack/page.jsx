@@ -1,27 +1,9 @@
 "use client";
 import PostTechModal from "@/app/Components/AdminSection/PostTechModal";
-import { Check } from "@gravity-ui/icons";
-import {
-  Button,
-  Select,
-  Form,
-  Input,
-  Label,
-  ListBox,
-  TextArea,
-  TextField,
-  Table,
-} from "@heroui/react";
+import { Table } from "@heroui/react";
 import React from "react";
 
 const PostAboutMe = () => {
-  const onSubmit = (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const data = Object.fromEntries(formData.entries());
-    console.log(data);
-  };
-
   return (
     <div>
       <h1 className="text-3xl font-semibold mb-5">Tech Stack</h1>

@@ -27,8 +27,13 @@ const AdminDrawer = () => {
           <Label>Post Project</Label>
         </Link>
       </Dropdown.Item>
-      <Dropdown.Item id="delete-file" textValue="Delete file" variant="danger">
-        <Label>Delete file</Label>
+      <Dropdown.Item
+        id="education-qualification"
+        textValue="Education Qualification"
+      >
+        <Link href="/authentication/admin/dashboard/education-qualification">
+          <Label>Education Qualification</Label>
+        </Link>
       </Dropdown.Item>
     </>
   );

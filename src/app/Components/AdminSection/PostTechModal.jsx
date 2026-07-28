@@ -46,7 +46,7 @@ const PostTechModal = () => {
                   <Label>Experience</Label>
                   <Rating
                     name="experience"
-                    defaultValue={2.5}
+                    defaultValue={0.5}
                     precision={0.5}
                     className="bg-gray-500 p-2 rounded-2xl"
                   />
