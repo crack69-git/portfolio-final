@@ -1,4 +1,4 @@
-import { ListBox, Modal } from "@heroui/react";
+import { Modal, Calendar, DateField, DatePicker, Label } from "@heroui/react";
 import React from "react";
 import { FaPlus } from "react-icons/fa";
 import { Check } from "@gravity-ui/icons";
@@ -7,11 +7,10 @@ import {
   FieldError,
   Form,
   Input,
-  Label,
   TextField,
   Select,
 } from "@heroui/react";
-import { Rating } from "@mui/material";
+
 const EducationPost = () => {
   const onSubmit = (e) => {
     e.preventDefault();
@@ -30,64 +29,53 @@ const EducationPost = () => {
           <Modal.Dialog className="sm:max-w-[360px]">
             <Modal.CloseTrigger />
             <Modal.Header>
-              <Modal.Heading>Add Stack</Modal.Heading>
+              <Modal.Heading>Education Qualification</Modal.Heading>
             </Modal.Header>
             <Modal.Body>
               <Form className="flex w-full flex-col gap-4" onSubmit={onSubmit}>
-                <TextField isRequired name="stackName" type="text">
-                  <Label>Stack Name</Label>
+                <TextField isRequired name="education" type="text">
+                  <Label>Education</Label>
                   <Input
-                    placeholder="eg: Javascript"
+                    placeholder="eg. HSC"
                     className="border border-gray-700"
                   />
                   <FieldError />
                 </TextField>
-                <TextField isRequired type="text">
-                  <Label>Experience</Label>
-                  <Rating
-                    name="experience"
-                    defaultValue={0.5}
-                    precision={0.5}
-                    className="bg-gray-500 p-2 rounded-2xl"
+
+                <TextField isRequired name="dateFrom" type="number">
+                  <Label>Sesion From</Label>
+                  <Input
+                    placeholder="Enter Year"
+                    className="border border-gray-700"
                   />
                   <FieldError />
                 </TextField>
-                <Select
-                  isRequired
-                  name="properties"
-                  className="w-full"
-                  placeholder="Select one"
-                >
-                  <Label>Propertise</Label>
-                  <Select.Trigger>
-                    <Select.Value />
-                    <Select.Indicator />
-                  </Select.Trigger>
-                  <Select.Popover>
-                    <ListBox>
-                      <ListBox.Item id="frontend" textValue="Frontend">
-                        Frontend
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                      <ListBox.Item id="backend" textValue="Backend">
-                        Backend
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                      <ListBox.Item id="database" textValue="Database">
-                        Database
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                      <ListBox.Item id="security" textValue="Security">
-                        Security
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                      <ListBox.Item id="others" textValue="Others">
-                        Others
-                        <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                    </ListBox>
-                  </Select.Popover>
-                </Select>
+
+                <TextField isRequired name="dateTo" type="number">
+                  <Label>Sesion To</Label>
+                  <Input
+                    placeholder="Enter Year"
+                    className="border border-gray-700"
+                  />
+                  <FieldError />
+                </TextField>
+
+                <TextField isRequired name="score" type="number">
+                  <Label>Score/GPA/CGPA</Label>
+                  <Input
+                    placeholder="eg. 5.00"
+                    className="border border-gray-700"
+                  />
+                  <FieldError />
+                </TextField>
+                <TextField isRequired name="institute" type="text">
+                  <Label>Institute</Label>
+                  <Input
+                    placeholder="eg. xyz university"
+                    className="border border-gray-700"
+                  />
+                  <FieldError />
+                </TextField>
                 <div className="flex gap-2">
                   <Button type="submit">
                     <Check />

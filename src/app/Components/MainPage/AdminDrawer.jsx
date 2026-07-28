@@ -35,6 +35,11 @@ const AdminDrawer = () => {
           <Label>Education Qualification</Label>
         </Link>
       </Dropdown.Item>
+      <Dropdown.Item id="certification" textValue="Certification">
+        <Link href="/authentication/admin/dashboard/certification">
+          <Label>Certification</Label>
+        </Link>
+      </Dropdown.Item>
     </>
   );
   return (
