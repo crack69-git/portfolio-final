@@ -22,7 +22,7 @@ const PostAboutMe = async () => {
             </Table.Header>
             <Table.Body>
               {data.map((item) => (
-                <Table.Row key={item.id}>
+                <Table.Row key={item._id}>
                   <Table.Cell>{item.stackName}</Table.Cell>
                   <Table.Cell>
                     <div className="flex items-center gap-1 h-full w-full">

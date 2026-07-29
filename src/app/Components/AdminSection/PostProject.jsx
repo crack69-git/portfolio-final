@@ -1,3 +1,4 @@
+"use client";
 import React, { useState } from "react";
 import { FaPlus } from "react-icons/fa";
 import { Check } from "@gravity-ui/icons";
@@ -16,8 +17,13 @@ import {
   DatePicker,
   Fieldset,
 } from "@heroui/react";
+import { postProjects } from "@/lib/actions/portfolioPost";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
-const PostProject = () => {
+const PostProject = ({ stack }) => {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
   const [extraFields, setExtraFields] = useState([
     { id: Date.now(), name: "", link: "" },
   ]);
@@ -36,25 +42,35 @@ const PostProject = () => {
     setExtraFields((fields) => fields.filter((f) => f.id !== id));
   };
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = {
-      stackName: formData.get("stackName"),
+      projectName: formData.get("projectName"),
       description: formData.get("description"),
+      submissionDate: formData.get("submissionDate"),
       stacks: formData.getAll("stacks"),
       additionalInfo: extraFields
         .filter((f) => f.name || f.link)
         .map((f) => ({ name: f.name, link: f.link })),
     };
-    console.log(data);
+    console.log(data, "data");
+    const res = await postProjects(data);
+    if (res.acknowledged) {
+      toast.success("Project posted successfully!");
+      setOpen(false);
+      router.refresh();
+    } else {
+      toast.error("Project not posted!");
+      return;
+    }
   };
 
   return (
-    <Modal>
-      <Button variant="secondary">
+    <Modal isOpen={open} onOpenChange={setOpen}>
+      <Button variant="secondary" onPress={() => setOpen(true)}>
         <FaPlus />
-        Add Tech Stack
+        Add Project
       </Button>
       <Modal.Backdrop>
         <Modal.Container>
@@ -66,7 +82,7 @@ const PostProject = () => {
             <Modal.Body>
               <Form className="flex w-full flex-col gap-4" onSubmit={onSubmit}>
                 {/* Title */}
-                <TextField isRequired name="stackName">
+                <TextField isRequired name="projectName">
                   <Label>Project Title</Label>
                   <Input
                     placeholder="Enter project title"
@@ -100,12 +116,15 @@ const PostProject = () => {
                   </Select.Trigger>
                   <Select.Popover>
                     <ListBox selectionMode="multiple">
-                      <ListBox.Item id="nextjs" textValue="Next.js">
-                        Next.js <ListBox.ItemIndicator />
-                      </ListBox.Item>
-                      <ListBox.Item id="expressjs" textValue="Express.js">
-                        Express.js <ListBox.ItemIndicator />
-                      </ListBox.Item>
+                      {stack.map((item, index) => (
+                        <ListBox.Item
+                          key={item._id}
+                          id={item.stackName}
+                          textValue={item.stackName}
+                        >
+                          {item.stackName} <ListBox.ItemIndicator />
+                        </ListBox.Item>
+                      ))}
                     </ListBox>
                   </Select.Popover>
                 </Select>

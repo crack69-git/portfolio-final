@@ -24,3 +24,17 @@ export const postStack = async (data) => {
   });
   return response.json();
 };
+
+export const postProjects = async (data) => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/postProjects`,
+    {
+      method: "POST",
+      body: JSON.stringify(data),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};

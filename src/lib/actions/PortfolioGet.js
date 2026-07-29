@@ -22,3 +22,16 @@ export const getStack = async () => {
   });
   return response.json();
 };
+
+export const getProjects = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getProjects`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
