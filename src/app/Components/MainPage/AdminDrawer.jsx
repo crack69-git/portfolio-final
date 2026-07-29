@@ -12,9 +12,9 @@ const AdminDrawer = () => {
           <Label>Home</Label>
         </Link>
       </Dropdown.Item>
-      <Dropdown.Item id="post-about-me" textValue="Post About Me">
+      <Dropdown.Item id="post-about-me" textValue="About Me">
         <Link href="/authentication/admin/dashboard/post-aboutme">
-          <Label>Post About Me</Label>
+          <Label>About Me</Label>
         </Link>
       </Dropdown.Item>
       <Dropdown.Item id="post-tech-stack" textValue="Post Tech Stack">

@@ -4,8 +4,10 @@ import { AiOutlineProject } from "react-icons/ai";
 import { FaCloudDownloadAlt, FaHome, FaUserCircle } from "react-icons/fa";
 import { MdWifiCalling3 } from "react-icons/md";
 import DrawerSection from "./DrawerSection";
+import { getAboutMe } from "@/lib/actions/PortfolioGet";
+import Link from "next/link";
 
-const NavbarSection = () => {
+const NavbarSection = async () => {
   const links = (
     <>
       <div className="flex gap-1 items-center">
@@ -26,6 +28,7 @@ const NavbarSection = () => {
       </div>
     </>
   );
+  const res = await getAboutMe();
   return (
     <div className="border w-11/12 mx-auto mt-4 p-4 bg-mist-900 rounded-lg shadow-md">
       <div className=" flex flex-wrap gap-3  justify-between items-center ">
@@ -40,13 +43,21 @@ const NavbarSection = () => {
           {links}
         </div>
         <div>
-          <Button
-            variant="secondary"
-            className="rounded-lg animate__animated animate__pulse animate__infinite"
+          <Link
+            href={res[0].ResumeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            download
           >
-            <FaCloudDownloadAlt />
-            Download Resume
-          </Button>
+            <Button
+              as="a"
+              variant="secondary"
+              className="rounded-lg animate__animated animate__pulse animate__infinite"
+            >
+              <FaCloudDownloadAlt />
+              Download Resume
+            </Button>
+          </Link>
         </div>
       </div>
     </div>
