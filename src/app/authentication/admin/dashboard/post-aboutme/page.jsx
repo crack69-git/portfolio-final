@@ -103,6 +103,14 @@ const page = async () => {
                     {data[0].codechef}
                   </Link>
                 </span>
+                <span className="text-xs text-muted flex items-center gap-1">
+                  Codeforces Rating: {data[0].codeforcesRating}
+                  <FaStar className="text-yellow-400" />
+                </span>
+                <span className="text-xs text-muted flex items-center gap-1">
+                  Codechef Rating: {data[0].codechefRating}
+                  <FaStar className="text-yellow-400" />
+                </span>
               </div>
             </Card.Footer>
             <Button variant="secondary" className="w-full">

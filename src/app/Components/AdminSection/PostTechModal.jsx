@@ -1,3 +1,4 @@
+"use client";
 import { ListBox, Modal } from "@heroui/react";
 import React from "react";
 import { FaPlus } from "react-icons/fa";
@@ -12,13 +13,28 @@ import {
   Select,
 } from "@heroui/react";
 import { Rating } from "@mui/material";
+import { postStack } from "@/lib/actions/portfolioPost";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
 const PostTechModal = () => {
-  const onSubmit = (e) => {
+  const router = useRouter();
+  const onSubmit = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
     console.log(data);
+    const res = await postStack(data);
+    console.log(res);
+    if (res.acknowledged) {
+      toast.success("Stack added successfully");
+      e.currentTarget.reset();
+      router.refresh();
+    } else {
+      toast.error("Stack not added");
+      return;
+    }
   };
+
   return (
     <Modal>
       <Button variant="secondary">

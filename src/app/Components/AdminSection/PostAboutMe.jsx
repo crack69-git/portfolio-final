@@ -106,15 +106,29 @@ const PostAboutMe = () => {
                     variant="secondary"
                   />
                 </TextField>
-                <TextField isRequired name="codeforces" type="number">
-                  <Label>Codeforces</Label>
+                <TextField isRequired name="codeforces" type="text">
+                  <Label>Codeforces Link</Label>
+                  <TextArea
+                    placeholder="codeforces Profile Link"
+                    variant="secondary"
+                  />
+                </TextField>
+                <TextField isRequired name="codechef" type="text">
+                  <Label>Codechef Link</Label>
+                  <TextArea
+                    placeholder="codechef Profile Link"
+                    variant="secondary"
+                  />
+                </TextField>
+                <TextField isRequired name="codeforcesRating" type="number">
+                  <Label>Codeforces Rating</Label>
                   <TextArea
                     placeholder="codeforces rating"
                     variant="secondary"
                   />
                 </TextField>
-                <TextField isRequired name="codechef" type="number">
-                  <Label>Codechef</Label>
+                <TextField isRequired name="codechefRating" type="number">
+                  <Label>Codechef Rating</Label>
                   <TextArea placeholder="codechef rating" variant="secondary" />
                 </TextField>
                 <div className="flex gap-2">

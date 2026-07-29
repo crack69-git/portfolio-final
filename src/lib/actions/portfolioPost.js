@@ -13,3 +13,14 @@ export const postAboutMe = async (data) => {
   );
   return response.json();
 };
+
+export const postStack = async (data) => {
+  const response = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/postStack`, {
+    method: "POST",
+    body: JSON.stringify(data),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return response.json();
+};

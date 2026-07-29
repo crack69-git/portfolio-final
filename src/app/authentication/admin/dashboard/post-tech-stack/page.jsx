@@ -1,47 +1,46 @@
-"use client";
 import PostTechModal from "@/app/Components/AdminSection/PostTechModal";
-import { Table } from "@heroui/react";
+import { getStack } from "@/lib/actions/PortfolioGet";
+import { Button, Table } from "@heroui/react";
 import React from "react";
+import { FaStar } from "react-icons/fa";
 
-const PostAboutMe = () => {
+const PostAboutMe = async () => {
+  const data = await getStack();
+  console.log(data);
   return (
     <div>
       <h1 className="text-3xl font-semibold mb-5">Tech Stack</h1>
       <PostTechModal />
       <Table variant="secondary" className="my-10">
         <Table.ScrollContainer>
-          <Table.Content aria-label="Team members" className="min-w-[600px]">
+          <Table.Content aria-label="Team members" className="min-w-full">
             <Table.Header>
-              <Table.Column isRowHeader>Name</Table.Column>
-              <Table.Column>Role</Table.Column>
-              <Table.Column>Status</Table.Column>
-              <Table.Column>Email</Table.Column>
+              <Table.Column isRowHeader>Language</Table.Column>
+              <Table.Column>Experience</Table.Column>
+              <Table.Column>Field</Table.Column>
+              <Table.Column>Action</Table.Column>
             </Table.Header>
             <Table.Body>
-              <Table.Row>
-                <Table.Cell>Kate Moore</Table.Cell>
-                <Table.Cell>CEO</Table.Cell>
-                <Table.Cell>Active</Table.Cell>
-                <Table.Cell>kate@acme.com</Table.Cell>
-              </Table.Row>
-              <Table.Row>
-                <Table.Cell>John Smith</Table.Cell>
-                <Table.Cell>CTO</Table.Cell>
-                <Table.Cell>Active</Table.Cell>
-                <Table.Cell>john@acme.com</Table.Cell>
-              </Table.Row>
-              <Table.Row>
-                <Table.Cell>Sara Johnson</Table.Cell>
-                <Table.Cell>CMO</Table.Cell>
-                <Table.Cell>On Leave</Table.Cell>
-                <Table.Cell>sara@acme.com</Table.Cell>
-              </Table.Row>
-              <Table.Row>
-                <Table.Cell>Michael Brown</Table.Cell>
-                <Table.Cell>CFO</Table.Cell>
-                <Table.Cell>Active</Table.Cell>
-                <Table.Cell>michael@acme.com</Table.Cell>
-              </Table.Row>
+              {data.map((item) => (
+                <Table.Row key={item.id}>
+                  <Table.Cell>{item.stackName}</Table.Cell>
+                  <Table.Cell>
+                    <div className="flex items-center gap-1 h-full w-full">
+                      {item.experience}
+                      <FaStar className="text-yellow-400"></FaStar>
+                    </div>
+                  </Table.Cell>
+                  <Table.Cell>{item.properties}</Table.Cell>
+                  <Table.Cell>
+                    <div className="flex  items-center gap-2">
+                      <Button variant="secondary">Edit</Button>
+                      <Button variant="Danger" className="bg-red-500">
+                        Delete
+                      </Button>
+                    </div>
+                  </Table.Cell>
+                </Table.Row>
+              ))}
             </Table.Body>
           </Table.Content>
         </Table.ScrollContainer>
