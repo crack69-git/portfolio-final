@@ -1,26 +1,35 @@
+"use client";
 import { Modal, Calendar, DateField, DatePicker, Label } from "@heroui/react";
-import React from "react";
+import React, { useState } from "react";
 import { FaPlus } from "react-icons/fa";
 import { Check } from "@gravity-ui/icons";
-import {
-  Button,
-  FieldError,
-  Form,
-  Input,
-  TextField,
-  Select,
-} from "@heroui/react";
+import { Button, FieldError, Form, Input, TextField } from "@heroui/react";
+import { postEducation } from "@/lib/actions/portfolioPost";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 const EducationPost = () => {
-  const onSubmit = (e) => {
+  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const onSubmit = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
-    console.log(data);
+
+    const res = await postEducation(data);
+    console.log(res, "res");
+    if (res.acknowledged) {
+      toast.success("Education posted successfully!");
+      setOpen(false);
+      router.refresh();
+    } else {
+      toast.error("Education not posted!");
+      return;
+    }
   };
   return (
-    <Modal>
-      <Button variant="secondary">
+    <Modal isOpen={open} onOpenChange={setOpen}>
+      <Button variant="secondary" onPress={() => setOpen(true)}>
         <FaPlus />
         Add Tech Stack
       </Button>

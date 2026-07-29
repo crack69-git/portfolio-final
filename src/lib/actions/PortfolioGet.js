@@ -35,3 +35,16 @@ export const getProjects = async () => {
   );
   return response.json();
 };
+
+export const getEducation = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getEducation`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};

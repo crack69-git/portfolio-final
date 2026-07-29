@@ -54,7 +54,7 @@ const PostProject = ({ stack }) => {
         .filter((f) => f.name || f.link)
         .map((f) => ({ name: f.name, link: f.link })),
     };
-    console.log(data, "data");
+
     const res = await postProjects(data);
     if (res.acknowledged) {
       toast.success("Project posted successfully!");

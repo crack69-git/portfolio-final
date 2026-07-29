@@ -38,3 +38,17 @@ export const postProjects = async (data) => {
   );
   return response.json();
 };
+
+export const postEducation = async (data) => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/postEducation`,
+    {
+      method: "POST",
+      body: JSON.stringify(data),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
