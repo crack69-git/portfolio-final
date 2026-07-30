@@ -1,0 +1,14 @@
+"use server";
+
+export const deleteStack = async (id) => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/deleteStack/${id}`,
+    {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return res.json();
+};
