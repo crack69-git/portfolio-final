@@ -1,4 +1,5 @@
 import PostAboutMe from "@/app/Components/AdminSection/PostAboutMe";
+import PatchAboutMeSection from "@/app/Components/EditSection/patchAboutMeSection";
 import { getAboutMe } from "@/lib/actions/PortfolioGet";
 import { Button, Card, Table } from "@heroui/react";
 import Image from "next/image";
@@ -9,7 +10,7 @@ import { FaStar } from "react-icons/fa6";
 
 const page = async () => {
   const data = await getAboutMe();
-  console.log(data);
+
   return (
     <div className="min-h-calc(100vh-64px)">
       <h1 className="text-3xl font-bold mb-4">About Me</h1>
@@ -35,7 +36,7 @@ const page = async () => {
             </Card.Header>
             <Card.Footer className="mt-auto flex w-full flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-col">
-                <span className="text-sm font-medium text-foreground">
+                <span className="text-sm font-medium text-foreground flex flex-wrap mb-5">
                   {data[0].bio}
                 </span>
                 <span className="text-xs text-muted">
@@ -48,7 +49,7 @@ const page = async () => {
                     {data[0].github}
                   </Link>
                 </span>
-                <span className="text-xs text-muted">
+                <span className="text-xs text-muted flex flex-wrap">
                   LinkedIn:{" "}
                   <Link
                     href={data[0].linkedin}
@@ -83,7 +84,7 @@ const page = async () => {
                     {data[0].facebook}
                   </Link>
                 </span>
-                <span className="text-xs text-muted flex items-center gap-1">
+                <span className="flex-wrap text-xs text-muted flex items-center">
                   Codeforces:{" "}
                   <Link
                     href={data[0].codeforces}
@@ -93,7 +94,7 @@ const page = async () => {
                     {data[0].codeforces}
                   </Link>
                 </span>
-                <span className="text-xs text-muted flex items-center gap-1">
+                <span className="flex-wrap text-xs text-muted flex items-center gap-1">
                   Codechef:{" "}
                   <Link
                     href={data[0].codechef}
@@ -113,9 +114,9 @@ const page = async () => {
                 </span>
               </div>
             </Card.Footer>
-            <Button variant="secondary" className="w-full">
-              Edit
-            </Button>
+            <div>
+              <PatchAboutMeSection data={data} />
+            </div>
           </div>
         </Card>
       </div>

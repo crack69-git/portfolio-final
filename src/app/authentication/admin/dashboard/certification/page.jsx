@@ -32,7 +32,7 @@ const page = async () => {
                     <Button variant="secondary" size="sm">
                       Edit
                     </Button>
-                    <Button variant="secondary" size="sm" className="ml-2">
+                    <Button variant="danger" size="sm" className="ml-2">
                       Delete
                     </Button>
                   </Table.Cell>
