@@ -31,7 +31,7 @@ const EducationPost = () => {
     <Modal isOpen={open} onOpenChange={setOpen}>
       <Button variant="secondary" onPress={() => setOpen(true)}>
         <FaPlus />
-        Add Tech Stack
+        Add Qualification
       </Button>
       <Modal.Backdrop>
         <Modal.Container>

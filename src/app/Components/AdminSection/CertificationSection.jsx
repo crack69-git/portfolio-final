@@ -1,19 +1,34 @@
-import { Modal, Label, Description, Radio, RadioGroup } from "@heroui/react";
+"use client";
+import { Modal, Label, Radio, RadioGroup } from "@heroui/react";
 import React from "react";
 import { FaPlus } from "react-icons/fa";
 import { Check } from "@gravity-ui/icons";
 import { Button, FieldError, Form, Input, TextField } from "@heroui/react";
+import { postCertificates } from "@/lib/actions/portfolioPost";
+import { toast } from "react-toastify";
+import { useRouter } from "next/navigation";
 
 const CertificationSection = () => {
-  const onSubmit = (e) => {
+  const router = useRouter();
+  const [open, setOpen] = React.useState(false);
+  const onSubmit = async (e) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
     console.log(data);
+    const res = await postCertificates(data);
+    console.log(res, "res");
+    if (res.acknowledged) {
+      toast.success("Certification Added Successfully");
+      setOpen(false);
+      router.refresh();
+    } else {
+      toast.error("Certification Not Added");
+    }
   };
   return (
-    <Modal>
-      <Button variant="secondary">
+    <Modal isOpen={open} onOpenChange={setOpen}>
+      <Button variant="secondary" onPress={() => setOpen(true)}>
         <FaPlus />
         Add Certification
       </Button>

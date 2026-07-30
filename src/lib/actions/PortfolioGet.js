@@ -48,3 +48,17 @@ export const getEducation = async () => {
   );
   return response.json();
 };
+
+// getCertificates
+export const getCertificates = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getCertificates`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
