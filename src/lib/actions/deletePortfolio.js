@@ -25,3 +25,16 @@ export const DeleteEducation = async (id) => {
   );
   return res.json();
 };
+
+export const deleteCertificates = async (id) => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/deleteCertificates/${id}`,
+    {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return res.json();
+};
