@@ -12,3 +12,16 @@ export const deleteStack = async (id) => {
   );
   return res.json();
 };
+
+export const DeleteEducation = async (id) => {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/deleteEducation/${id}`,
+    {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return res.json();
+};
