@@ -1,9 +1,11 @@
 import React from "react";
-import LottieAnimation from "../LottieAnimation/LottieAnimation";
+
 import { FaLinkedin, FaWhatsappSquare } from "react-icons/fa";
 import { BiLogoGmail } from "react-icons/bi";
 import Link from "next/link";
 import { Chip, Separator } from "@heroui/react";
+
+import HeroImage from "./HeroImage";
 
 const HeroSection = () => {
   return (
@@ -71,7 +73,9 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
-      <div>{/* <LottieAnimation /> */}</div>
+      <div>
+        <HeroImage />
+      </div>
     </div>
   );
 };

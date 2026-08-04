@@ -11,9 +11,7 @@ const EducationQualification = () => {
             Education Qualification
           </h2>
         </div>
-        <div>
-          <EducationTimeline />
-        </div>
+        <div>{/* <EducationTimeline /> */}</div>
       </div>
     </div>
   );
