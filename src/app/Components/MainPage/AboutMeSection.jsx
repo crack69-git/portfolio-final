@@ -1,10 +1,16 @@
 import Image from "next/image";
 import React from "react";
 import profile from "@/assets/profile.webp";
-import { DiJavascript } from "react-icons/di";
 import { RiNextjsFill } from "react-icons/ri";
-import { SiBetterauth, SiExpress, SiMongodb } from "react-icons/si";
+import {
+  SiBetterauth,
+  SiCodechef,
+  SiCodeforces,
+  SiExpress,
+  SiMongodb,
+} from "react-icons/si";
 import StatsCard from "./StatSection";
+import { Separator } from "@heroui/react";
 const AboutMeSection = () => {
   return (
     <div
@@ -50,6 +56,19 @@ const AboutMeSection = () => {
             <SiBetterauth />
             BetterAuth
           </span>
+        </div>
+        <Separator orientation="horizontal" className="my-4 bg-gray-600" />
+        <div className="mt-3">
+          <h4 className="text-lg font-bold">Programming Profiles:</h4>
+          <p className="flex items-center gap-2">
+            <SiCodeforces />
+            Codeforces: link
+          </p>
+
+          <p className="flex items-center gap-2">
+            <SiCodechef />
+            CodeChef: link
+          </p>
         </div>
         <StatsCard />
       </div>

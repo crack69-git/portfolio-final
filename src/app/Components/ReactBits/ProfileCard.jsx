@@ -43,8 +43,8 @@ const ProfileCardComponent = ({
   enableMobileTilt = false,
   mobileTiltSensitivity = 5,
   miniAvatarUrl,
-  name = "Javi A. Torres",
-  title = "Software Engineer",
+  name = "Ashutosh Tanchangya",
+  title = "Developer",
   handle = "javicodes",
   status = "Online",
   contactText = "Contact",
@@ -666,7 +666,7 @@ const ProfileCardComponent = ({
                 <h3
                   className="font-semibold m-0"
                   style={{
-                    fontSize: "min(5svh, 3em)",
+                    fontSize: "min(4svh, 3em)",
                     backgroundImage:
                       "linear-gradient(to bottom, #fff, #6f6fbe)",
                     backgroundSize: "1em 1.5em",

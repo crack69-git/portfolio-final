@@ -32,7 +32,7 @@ const HeroSection = () => {
         </h2>
 
         {/* --- FIXED SECTION BELOW: Added h-5 to Separators --- */}
-        <div className="flex flex-wrap max-lg:justify-center items-center gap-1 text-lg mt-8">
+        <div className="flex flex-wrap max-lg:justify-center items-center gap-1 text-lg mt-8 w-4/5">
           <p>Computer Science & Engineering student</p>
           <Separator orientation="vertical" className="mx-3 h-5 bg-gray-400" />
           <p>MERN Stack Developer</p>
