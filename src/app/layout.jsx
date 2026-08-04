@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
       lang="en"
       suppressHydrationWarning
       data-theme="dark"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth h-full antialiased`}
     >
       <body className="min-h-full flex flex-col ">
         <NavbarSection />

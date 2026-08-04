@@ -1,13 +1,13 @@
 import React from "react";
 import LottieAnimation from "../LottieAnimation/LottieAnimation";
-import { FaLinkedin, FaPhoneVolume, FaWhatsappSquare } from "react-icons/fa";
+import { FaLinkedin, FaWhatsappSquare } from "react-icons/fa";
 import { BiLogoGmail } from "react-icons/bi";
 import Link from "next/link";
 import { Chip, Separator } from "@heroui/react";
 
 const HeroSection = () => {
   return (
-    <div className="w-11/12 mx-auto flex max-[1220px]:flex-col-reverse flex-row justify-center items-center border-b-2 gap-5">
+    <div className="w-11/12 mx-auto flex max-[1220px]:flex-col-reverse flex-row justify-center items-center border-b-2 gap-5 py-10">
       <div>
         <Chip
           size="lg"
@@ -21,23 +21,27 @@ const HeroSection = () => {
           </span>
           <span className="ml-5">Open for Work Opportunities</span>
         </Chip>
+
         <h2 className="max-lg:text-center text-6xl md:text-8xl lg:text-9xl max-sm:leading-10 leading-20 font-bold">
           Welcome<br></br>
           <span className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl">
             To My Portfolio
           </span>
         </h2>
-        <div className="flex flex-wrap max-lg:justify-center items-center gap-1 text-lg mt-8 ">
+
+        {/* --- FIXED SECTION BELOW: Added h-5 to Separators --- */}
+        <div className="flex flex-wrap max-lg:justify-center items-center gap-1 text-lg mt-8">
           <p>Computer Science & Engineering student</p>
-          <Separator orientation="vertical" className=" mx-3 bg-gray-400" />
+          <Separator orientation="vertical" className="mx-3 h-5 bg-gray-400" />
           <p>MERN Stack Developer</p>
-          <Separator orientation="vertical" className=" mx-3 bg-gray-400" />
+          <Separator orientation="vertical" className="mx-3 h-5 bg-gray-400" />
           <p>Competitive Programmer</p>
-          <Separator orientation="vertical" className=" mx-3 bg-gray-400" />
+          <Separator orientation="vertical" className="mx-3 h-5 bg-gray-400" />
           <p>Enthusiast in Full-Stack Development</p>
         </div>
-        <div className="flex flex-col max-md:justify-center max-md:items-center gap-1  text-lg mt-8">
-          <div className="flex flex-wrap items-center gap-2 max-sm:mb-3 leading-0.5">
+
+        <div className="flex flex-col max-md:justify-center max-md:items-center gap-1 text-lg mt-8">
+          <div className="flex flex-wrap items-center gap-2 max-sm:mb-3">
             <p className="flex items-center gap-3 text-lg">
               <BiLogoGmail />
               Gmail:{" "}
@@ -52,7 +56,7 @@ const HeroSection = () => {
             <p>+91 9876543210</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="flex  items-center gap-3 text-lg">
+            <p className="flex items-center gap-3 text-lg">
               <FaLinkedin />
               LinkedIn:{" "}
             </p>
@@ -67,9 +71,7 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
-      <div className="">
-        <LottieAnimation />
-      </div>
+      <div>{/* <LottieAnimation /> */}</div>
     </div>
   );
 };

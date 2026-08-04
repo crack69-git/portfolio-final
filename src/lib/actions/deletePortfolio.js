@@ -38,3 +38,17 @@ export const deleteCertificates = async (id) => {
   );
   return res.json();
 };
+
+export const deleteProjects = async (id) => {
+  console.log("Deleting project with ID:", id); // Log the ID being deleted
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/deleteProjects/${id}`,
+    {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return res.json();
+};

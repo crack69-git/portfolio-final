@@ -7,7 +7,7 @@ import { SiBetterauth, SiExpress, SiMongodb } from "react-icons/si";
 
 const ProjectSection = () => {
   return (
-    <div className="w-11/12 mx-auto">
+    <div id="projects" className="w-11/12 mx-auto">
       <h2 className="text-4xl font-semibold">My Project</h2>
       <div className="flex justify-between items-center mb-5">
         <p className="text-lg max-sm:w-2/3">

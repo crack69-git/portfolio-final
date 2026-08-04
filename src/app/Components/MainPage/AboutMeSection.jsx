@@ -7,7 +7,10 @@ import { SiBetterauth, SiExpress, SiMongodb } from "react-icons/si";
 import StatsCard from "./StatSection";
 const AboutMeSection = () => {
   return (
-    <div className="w-4/5  mx-auto flex max-[960px]:flex-col flex-row-reverse mt-10 p-10 gap-5  bg-[#e0f2fe]/10 backdrop-blur-md mb-5 rounded-2xl shadow-lg items-center ">
+    <div
+      id="about-me"
+      className="w-4/5  mx-auto flex max-[960px]:flex-col flex-row-reverse mt-10 p-10 gap-5  bg-[#e0f2fe]/10 backdrop-blur-md mb-5 rounded-2xl shadow-lg items-center "
+    >
       <Image
         src={profile}
         alt="profile"

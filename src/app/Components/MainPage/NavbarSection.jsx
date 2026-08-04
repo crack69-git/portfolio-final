@@ -6,26 +6,28 @@ import { MdWifiCalling3 } from "react-icons/md";
 import DrawerSection from "./DrawerSection";
 import { getAboutMe } from "@/lib/actions/PortfolioGet";
 import Link from "next/link";
+import NavLink from "./NavLink";
 
 const NavbarSection = async () => {
   const links = (
     <>
-      <div className="flex gap-1 items-center">
+      <NavLink href="/">
         <FaHome />
         Home
-      </div>
-      <div className="flex gap-1 items-center">
+      </NavLink>
+
+      <NavLink href="/#about-me">
         <FaUserCircle />
         About
-      </div>
-      <div className="flex gap-1 items-center">
+      </NavLink>
+      <NavLink href="/#projects">
         <AiOutlineProject />
         Projects
-      </div>
-      <div className="flex gap-1 items-center">
+      </NavLink>
+      <NavLink href="/#contact">
         <MdWifiCalling3 />
         Contact
-      </div>
+      </NavLink>
     </>
   );
   const res = await getAboutMe();
@@ -34,7 +36,7 @@ const NavbarSection = async () => {
       <div className=" flex flex-wrap gap-3  justify-between items-center ">
         <div className="flex gap-4 items-center">
           <div className="min-[1120px]:hidden">
-            <DrawerSection />
+            <DrawerSection links={links} />
           </div>
           <h2 className="text-2xl font-bold ">Ashu-Portfolio</h2>
         </div>

@@ -5,28 +5,8 @@ import { FaHome, FaUserCircle } from "react-icons/fa";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { MdWifiCalling3 } from "react-icons/md";
 
-const DrawerSection = () => {
+const DrawerSection = ({ links }) => {
   const placement = "left"; // corrected variable name
-  const links = (
-    <>
-      <div className="flex gap-1 items-center">
-        <FaHome />
-        Home
-      </div>
-      <div className="flex gap-1 items-center">
-        <FaUserCircle />
-        About
-      </div>
-      <div className="flex gap-1 items-center">
-        <AiOutlineProject />
-        Projects
-      </div>
-      <div className="flex gap-1 items-center">
-        <MdWifiCalling3 />
-        Contact
-      </div>
-    </>
-  );
   return (
     <div className="flex flex-wrap gap-4">
       <Drawer key={placement}>
