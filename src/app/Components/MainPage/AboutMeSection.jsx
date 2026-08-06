@@ -1,6 +1,5 @@
 import Image from "next/image";
 import React from "react";
-import profile from "@/assets/profile.webp";
 import { RiNextjsFill } from "react-icons/ri";
 import {
   SiBetterauth,
@@ -11,14 +10,17 @@ import {
 } from "react-icons/si";
 import StatsCard from "./StatSection";
 import { Separator } from "@heroui/react";
-const AboutMeSection = () => {
+import Link from "next/link";
+import { getAboutMe } from "@/lib/actions/PortfolioGet";
+const AboutMeSection = async () => {
+  const data = await getAboutMe();
   return (
     <div
       id="about-me"
-      className="w-4/5  mx-auto flex max-[960px]:flex-col flex-row-reverse mt-10 p-10 gap-5  bg-[#e0f2fe]/10 backdrop-blur-md mb-5 rounded-2xl shadow-lg items-center "
+      className={`w-4/5  mx-auto flex max-[960px]:flex-col flex-row-reverse mt-10 p-10 gap-5  bg-[#e0f2fe]/10 backdrop-blur-md mb-5 rounded-2xl shadow-lg items-center `}
     >
       <Image
-        src={profile}
+        src={data[0]?.imageLink}
         alt="profile"
         width={300}
         height={200}
@@ -28,13 +30,7 @@ const AboutMeSection = () => {
       <div className="max-[960px]:w-11/12 w-3/5 mx-auto">
         <h2 className="text-4xl font-bold mb-4">About Me</h2>
         <p className="max-sm:text-[16px] text-justify text-lg text-gray-300 ">
-          I am a passionate developer with a love for creating beautiful and
-          functional web applications. Bringing ideas to life through code is
-          what drives me, and I am always eager to learn and explore new
-          technologies. My goal is to build user-friendly experiences that make
-          a positive impact on people's lives. With a strong foundation in web
-          development and a keen eye for design, I strive to deliver
-          high-quality solutions that exceed expectations.
+          {data[0]?.description}
         </p>
         <h2 className="max-sm:text-[16px] text-lg font-bold mt-4 my-2">
           Core Skills:
@@ -62,15 +58,31 @@ const AboutMeSection = () => {
           <h4 className="text-lg font-bold">Programming Profiles:</h4>
           <p className="flex items-center gap-2">
             <SiCodeforces />
-            Codeforces: link
+            Codeforces:{" "}
+            <Link
+              href={data[0]?.codeforces}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="text-blue-300 hover:underline">
+                tanchangyaashutosh0356
+              </span>
+            </Link>
           </p>
 
           <p className="flex items-center gap-2">
             <SiCodechef />
-            CodeChef: link
+            CodeChef:{" "}
+            <Link
+              href={data[0]?.codechef}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="text-blue-300 hover:underline">crack_git</span>
+            </Link>
           </p>
         </div>
-        <StatsCard />
+        <StatsCard data={data} />
       </div>
     </div>
   );

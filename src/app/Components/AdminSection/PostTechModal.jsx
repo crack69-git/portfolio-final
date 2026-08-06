@@ -16,7 +16,6 @@ import { Rating } from "@mui/material";
 import { postStack } from "@/lib/actions/portfolioPost";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import PatchStack from "../EditSection/PatchStack";
 
 const PostTechModal = () => {
   const router = useRouter();
@@ -112,7 +111,6 @@ const PostTechModal = () => {
                     </Select.Popover>
                   </Select>
                   <div className="flex gap-2">
-                    <PatchStack />
                     <Button type="submit">
                       <Check />
                       Post

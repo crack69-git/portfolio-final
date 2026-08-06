@@ -4,9 +4,10 @@ import { AiOutlineProject } from "react-icons/ai";
 import { FaCloudDownloadAlt, FaHome, FaUserCircle } from "react-icons/fa";
 import { MdWifiCalling3 } from "react-icons/md";
 import DrawerSection from "./DrawerSection";
-import { getAboutMe } from "@/lib/actions/PortfolioGet";
+
 import Link from "next/link";
 import NavLink from "./NavLink";
+import { getAboutMe } from "@/lib/actions/PortfolioGet";
 
 const NavbarSection = async () => {
   const links = (
@@ -32,7 +33,7 @@ const NavbarSection = async () => {
   );
   const res = await getAboutMe();
   return (
-    <div className="border w-11/12 mx-auto mt-4 p-4 bg-mist-900 rounded-lg shadow-md">
+    <div className="animate__animated  animate__fadeInDown animate__delay-0.5s border w-11/12 mx-auto mt-4 p-4 bg-mist-900 rounded-lg shadow-md">
       <div className=" flex flex-wrap gap-3  justify-between items-center ">
         <div className="flex gap-4 items-center">
           <div className="min-[1120px]:hidden">

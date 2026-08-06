@@ -23,6 +23,70 @@ export const getStack = async () => {
   return response.json();
 };
 
+export const getFrontendSkills = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getStack/frontend`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
+
+export const getBackendSkills = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getStack/backend`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
+
+export const getDatabase = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getDatabase`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
+
+export const getSecurity = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getStack/security`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
+export const getOthers = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getStack/others`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
+
 export const getProjects = async () => {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_URL}/api/getProjects`,

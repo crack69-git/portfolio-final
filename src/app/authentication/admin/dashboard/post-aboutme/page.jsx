@@ -1,7 +1,7 @@
 import PostAboutMe from "@/app/Components/AdminSection/PostAboutMe";
 import PatchAboutMeSection from "@/app/Components/EditSection/patchAboutMeSection";
-import { getAboutMe } from "@/lib/actions/PortfolioGet";
-import { Button, Card, Table } from "@heroui/react";
+import { getAboutMe } from "@/assets/actions/PortfolioGet";
+import { Card } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
 
