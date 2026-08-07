@@ -1,5 +1,3 @@
-import React from "react";
-
 import {
   FaCloudDownloadAlt,
   FaLinkedin,
@@ -11,13 +9,14 @@ import { Button, Chip, Separator } from "@heroui/react";
 
 import HeroImage from "./HeroImage";
 import { getAboutMe } from "@/lib/actions/PortfolioGet";
+import Image from "next/image";
 
 const HeroSection = async () => {
   const data = await getAboutMe();
 
   return (
     <div className="w-11/12 mx-auto flex max-[1220px]:flex-col-reverse flex-row justify-center items-center border-b-2 gap-5 py-10">
-      <div className="animate__animated animate__fadeInLeft animate__delay-0.5s">
+      <div className="animate__animated animate__fadeInLeft animate__delay-0.5s flex flex-col gap-5 max-sm:gap-3 max-sm:w-full max-sm:items-center max-sm:text-center max-md:text-center max-md:items-center max-md:w-full">
         <Chip
           size="lg"
           variant="flat"
@@ -39,17 +38,17 @@ const HeroSection = async () => {
         </h2>
 
         {/* --- FIXED SECTION BELOW: Added h-5 to Separators --- */}
-        <div className="flex flex-wrap  items-center gap-1 text-lg mt-8 w-4/5">
+        <div className="flex flex-wrap  items-center gap-1 max-sm:text-sm  text-lg mt-8 w-4/5">
           {data[0]?.bio}
         </div>
 
-        <div className="flex flex-col  gap-1 text-lg mt-8">
+        <div className=" flex flex-col  gap-1 text-lg mt-8">
           <Link
             href={`https://mail.google.com/mail/?view=cm&fs=1&to=${data[0]?.gmail}`}
-            className="text-lg"
+            className="max-sm:text-sm text-lg"
           >
-            <div className="flex flex-wrap items-center ">
-              <span className="flex  items-center gap-3 text-lg">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="flex  items-center gap-3 ">
                 <BiLogoGmail />
                 Gmail:{" "}
               </span>
@@ -57,14 +56,13 @@ const HeroSection = async () => {
             </div>
           </Link>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="flex flex-wrap items-center gap-3 text-lg">
+            <p className="flex flex-wrap items-center gap-3 max-sm:text-sm  text-lg">
               <FaWhatsappSquare />
-              Whatsapp:{" "}
+              Whatsapp: {data[0]?.whatsapp}
             </p>
-            <p>{data[0]?.whatsapp}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="flex flex-wrap items-center gap-3 text-lg">
+            <p className="flex flex-wrap items-center gap-3 max-sm:text-sm  text-lg">
               <FaLinkedin />
               LinkedIn:{" "}
             </p>
@@ -72,7 +70,7 @@ const HeroSection = async () => {
               href={data[0]?.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-300 underline"
+              className="text-blue-300 underline max-sm:text-sm "
             >
               Ashutosh Tanchangya
             </Link>
@@ -96,8 +94,15 @@ const HeroSection = async () => {
           </Link>
         </div>
       </div>
-      <div className="animate__animated animate__zoomIn animate__delay-0.5s">
-        <HeroImage />
+      <div className="relative animate__animated animate__zoomIn animate__delay-0.5s">
+        <div className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500 blur-2xl opacity-70 "></div>
+        <Image
+          src="/profile.png"
+          alt="Hero Image"
+          width={400}
+          height={400}
+          className="relative max-sm:w-56 max-sm:h-66 max-md:w-66 max-md:h-76 w-96 h-106 object-cover rounded-full border bg-sky-800 border-gray-600 shadow-lg "
+        />
       </div>
     </div>
   );
