@@ -23,12 +23,9 @@ const page = async ({ params }) => {
   console.log("Check Link:", checkLink);
 
   return (
-    <div className="w-4/5 mx-auto mt-5 min-h-screen">
-      <Card
-        className="w-full grid max-md:grid-cols-1 grid-cols-3 gap-5"
-        variant="secondary"
-      >
-        <div className="relative min-h-[calc(100vh-100px)] w-full shrink-0 overflow-hidden rounded-2xl sm:h-80 sm:w-full col-span-1">
+    <div className="w-4/5 mx-auto my-5 min-h-screen">
+      <Card className="w-full grid grid-cols-1 gap-5" variant="secondary">
+        <div className="relative h-full w-full shrink-0 overflow-hidden rounded-2xl sm:h-80 sm:w-full ">
           {checkLink ? (
             <iframe
               src={liveLink?.link}
@@ -42,18 +39,16 @@ const page = async ({ params }) => {
             </span>
           )}
         </div>
-        <div className="col-span-2">
+        <div className="flex flex-col">
           <Card.Header>
             <Card.Title>
-              <span className="text-4xl font-bold mb-3">
-                {data.projectName}
-              </span>
-              <div>
+              <span className="text-4xl font-bold">{data.projectName}</span>
+              <div className="flex flex-wrap gap-2 mt-2">
                 {data.stacks.map((stack, index) => (
                   <Chip
                     key={index}
                     color="success"
-                    className="mr-2 mb-2 text-sm"
+                    className="mb-2 text-sm border border-green-600"
                   >
                     {stack}
                   </Chip>
@@ -61,30 +56,36 @@ const page = async ({ params }) => {
               </div>
             </Card.Title>
             <Separator className="my-6 bg-gray-600" />
-            <div className="text-lg mb-6">
-              <div className="mb-3">
+            <div className="max-sm:text-sm text-lg mb-6 ">
+              <div className="mb-3 leading-4">
                 <span className="font-semibold text-gray-300">
                   Description:{" "}
                 </span>
-                <span>{data?.description}</span>
+                <span className="max-sm:text-sm text-gray-300 ">
+                  {data?.description}
+                </span>
               </div>
               <div className="mb-3">
                 <span className="font-semibold text-gray-300">
                   Challenges:{" "}
                 </span>
-                <span>{data?.challenges}</span>
+                <span className="max-sm:text-sm text-gray-300">
+                  {data?.challenges}
+                </span>
               </div>
               <div className="mb-3">
                 <span className="font-semibold text-gray-300">
                   Potential Improvements:{" "}
                 </span>
-                <span>{data?.improvements}</span>
+                <span className="max-sm:text-sm text-gray-300">
+                  {data?.improvements}
+                </span>
               </div>
             </div>
           </Card.Header>
           <Card.Content>
             {data.additionalInfo.map((info, index) => (
-              <div key={index} className="text-lg font-semibold">
+              <div key={index} className="max-sm:text-sm text-lg font-semibold">
                 {info.name} :{" "}
                 {info?.link ? (
                   <Link
