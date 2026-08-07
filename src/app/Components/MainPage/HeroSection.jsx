@@ -52,7 +52,9 @@ const HeroSection = async () => {
                 <BiLogoGmail />
                 Gmail:{" "}
               </span>
-              <span className="text-blue-300 underline">{data[0]?.gmail}</span>
+              <span className="text-blue-300 underline">
+                tanchangyaashutosh0356
+              </span>
             </div>
           </Link>
           <div className="flex flex-wrap items-center gap-2">
