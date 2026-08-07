@@ -21,13 +21,13 @@ const AboutMeSection = async () => {
       id="about-me"
       className={`max-md:w-11/12 w-4/5  mx-auto flex max-[960px]:flex-col flex-row-reverse mt-10 max-md:p-3 max-md:py-5 p-10 gap-5  bg-[#e0f2fe]/10 backdrop-blur-md mb-5 rounded-2xl shadow-lg items-center `}
     >
-      <Image
+      {/* <Image
         src={data[0]?.imageLink}
         alt="profile"
         width={300}
         height={200}
         className="rounded-lg border"
-      />
+      /> */}
 
       <div className="w-full max-[960px]:w-11/12 lg:w-3/5 mx-auto">
         <h2 className="text-4xl font-bold mb-4 flex items-center gap-2">

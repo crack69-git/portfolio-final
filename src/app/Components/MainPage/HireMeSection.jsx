@@ -14,7 +14,7 @@ export default async function HireMeBanner() {
   return (
     <div
       id="contact"
-      className="flex min-h-[300px] w-full items-center justify-center p-4"
+      className="flex min-h-[300px] w-fit mx-auto items-center justify-center p-4"
     >
       <Card className="relative w-full  overflow-hidden border-1 border-white/10 bg-background/60 p-6 backdrop-blur-xl shadow-2xl dark">
         {/* Subtle Background Glow Effect */}
