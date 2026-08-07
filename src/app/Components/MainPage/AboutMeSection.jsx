@@ -1,20 +1,21 @@
 import Image from "next/image";
 import React from "react";
-import { RiNextjsFill } from "react-icons/ri";
-import {
-  SiBetterauth,
-  SiCodechef,
-  SiCodeforces,
-  SiExpress,
-  SiMongodb,
-} from "react-icons/si";
+
+import { SiCodechef, SiCodeforces } from "react-icons/si";
 import StatsCard from "./StatSection";
 import { Separator } from "@heroui/react";
 import Link from "next/link";
-import { getAboutMe, getProjects } from "@/lib/actions/PortfolioGet";
+import {
+  getAboutMe,
+  getLimitStack,
+  getProjects,
+} from "@/lib/actions/PortfolioGet";
+import { FcAbout } from "react-icons/fc";
 const AboutMeSection = async () => {
   const data = await getAboutMe();
   const project = await getProjects();
+  const stack = await getLimitStack();
+  console.log("stack", stack);
   return (
     <div
       id="about-me"
@@ -29,7 +30,10 @@ const AboutMeSection = async () => {
       />
 
       <div className="w-full max-[960px]:w-11/12 lg:w-3/5 mx-auto">
-        <h2 className="text-4xl font-bold mb-4">About Me</h2>
+        <h2 className="text-4xl font-bold mb-4 flex items-center gap-2">
+          <FcAbout />
+          About Me
+        </h2>
         <p className="max-sm:text-[16px] text-lg text-gray-300 ">
           {data[0]?.description}
         </p>
@@ -37,22 +41,14 @@ const AboutMeSection = async () => {
           Core Skills:
         </h2>
         <div className="max-sm:text-[14px] flex flex-wrap gap-2 mt-2">
-          <span className="bg-blue-500 text-white px-3 py-1 rounded-full flex items-center gap-1">
-            <RiNextjsFill />
-            Next.js
-          </span>
-          <span className="bg-blue-500 text-white px-3 py-1 rounded-full flex items-center gap-1">
-            <SiExpress />
-            Express.js
-          </span>
-          <span className="bg-blue-500 text-white px-3 py-1 rounded-full flex items-center gap-1">
-            <SiMongodb />
-            MongoDB
-          </span>
-          <span className="bg-blue-500 text-white px-3 py-1 rounded-full flex items-center gap-1">
-            <SiBetterauth />
-            BetterAuth
-          </span>
+          {stack.map((skill, index) => (
+            <span
+              key={index}
+              className="bg-blue-500 text-white px-3 py-1 rounded-full flex items-center gap-1"
+            >
+              {skill.stackName}
+            </span>
+          ))}
         </div>
         <Separator orientation="horizontal" className="my-4 bg-gray-600" />
         <div className="mt-3">

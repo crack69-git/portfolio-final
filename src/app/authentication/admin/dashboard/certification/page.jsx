@@ -5,7 +5,7 @@ import { Button, Table } from "@heroui/react";
 import React from "react";
 const page = async () => {
   const data = await getCertificates();
-  console.log(data);
+  console.log("certificates", data);
   return (
     <div>
       <h1 className="text-3xl font-semibold mb-5">Certification</h1>

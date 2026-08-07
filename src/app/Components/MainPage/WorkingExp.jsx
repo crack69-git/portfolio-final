@@ -1,12 +1,13 @@
 import React from "react";
 import CustomizedTimeline from "./TimelineSection";
 import { Card, CardHeader } from "@heroui/react";
+import { MdOutlineHomeWork } from "react-icons/md";
 
 const WorkingExp = () => {
   return (
     <div className="w-11/12 mx-auto y-10 flex max-sm:flex-col items-center justify-center gap-5">
       <div>
-        <h2 className="text-5xl font-semibold text-center">
+        <h2 className="text-5xl font-semibold text-center flex items-start gap-2">
           Working<br></br> Experience
         </h2>
       </div>

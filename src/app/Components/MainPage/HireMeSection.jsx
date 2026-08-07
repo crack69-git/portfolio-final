@@ -6,6 +6,7 @@ import { SiGmail } from "react-icons/si";
 import { SlSocialLinkedin } from "react-icons/sl";
 import { ImLinkedin2, ImWhatsapp } from "react-icons/im";
 import { FaFacebookF } from "react-icons/fa";
+import { FcContacts } from "react-icons/fc";
 
 export default async function HireMeBanner() {
   const data = await getAboutMe();
@@ -22,7 +23,10 @@ export default async function HireMeBanner() {
 
         <div className="flex flex-col md:flex-row items-center gap-6 z-10 relative">
           <div className="flex-1 text-center md:text-left border p-4 rounded-lg shadow-md bg-gray-900">
-            <h4 className="text-2xl font-bold mb-3">Contact Me</h4>
+            <h4 className="text-2xl font-bold mb-3 flex items-center gap-2">
+              <FcContacts />
+              Contact Me
+            </h4>
             <Link
               href={`https://mail.google.com/mail/?view=cm&fs=1&to=${data[0]?.gmail}`}
               target="_blank"

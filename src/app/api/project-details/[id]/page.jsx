@@ -8,12 +8,12 @@ const page = async ({ params }) => {
   const { id } = await params;
   const data = await getSingleProject(id);
 
-  const liveLink = data.additionalInfo[0];
-  console.log("Live Link:", liveLink);
+  const liveLink = data.additionalInfo[1];
+  console.log("Live Link:", liveLink?.link);
   const isValidLink = (link) => {
     if (!link || typeof link !== "string") return false;
     try {
-      new URL(link); // throws if invalid
+      new URL(link);
       return true;
     } catch {
       return false;
@@ -30,24 +30,24 @@ const page = async ({ params }) => {
       >
         <div className="relative min-h-[calc(100vh-100px)] w-full shrink-0 overflow-hidden rounded-2xl sm:h-80 sm:w-full col-span-1">
           {checkLink ? (
-            <Link
-              href={liveLink?.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button className="flex items-center gap-2 font-bold mb-3 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">
-                <VscLiveShare />
-                View Live Project
-              </button>
-            </Link>
+            <iframe
+              src={liveLink?.link}
+              title="Live Project"
+              allow="accelerometer; clipboard-write; encrypted-media; picture-in-picture"
+              className="absolute top-0 left-0 w-full h-full"
+            ></iframe>
           ) : (
-            <p className="text-gray-400">No live project link available</p>
+            <span className="text-gray-400">
+              No live project link available
+            </span>
           )}
         </div>
         <div className="col-span-2">
           <Card.Header>
             <Card.Title>
-              <p className="text-4xl font-bold mb-3">{data.projectName}</p>
+              <span className="text-4xl font-bold mb-3">
+                {data.projectName}
+              </span>
               <div>
                 {data.stacks.map((stack, index) => (
                   <Chip
@@ -61,54 +61,68 @@ const page = async ({ params }) => {
               </div>
             </Card.Title>
             <Separator className="my-6 bg-gray-600" />
-            <Card.Description className="text-lg mb-6">
+            <div className="text-lg mb-6">
               <div className="mb-3">
-                <p className="font-semibold text-gray-300">Description: </p>
-                <p>{data?.description}</p>
+                <span className="font-semibold text-gray-300">
+                  Description:{" "}
+                </span>
+                <span>{data?.description}</span>
               </div>
               <div className="mb-3">
-                <p className="font-semibold text-gray-300">Challenges: </p>
-                <p>{data?.challenges}</p>
+                <span className="font-semibold text-gray-300">
+                  Challenges:{" "}
+                </span>
+                <span>{data?.challenges}</span>
               </div>
               <div className="mb-3">
-                <p className="font-semibold text-gray-300">
+                <span className="font-semibold text-gray-300">
                   Potential Improvements:{" "}
-                </p>
-                <p>{data?.improvements}</p>
+                </span>
+                <span>{data?.improvements}</span>
               </div>
-            </Card.Description>
+            </div>
           </Card.Header>
           <Card.Content>
             {data.additionalInfo.map((info, index) => (
-              <p key={index} className="text-lg font-semibold">
+              <div key={index} className="text-lg font-semibold">
                 {info.name} :{" "}
-                <Link
-                  href={info.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-300 hover:underline"
-                >
-                  {info.link}
-                </Link>
-              </p>
+                {info?.link ? (
+                  <Link
+                    href={info.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-300 hover:underline"
+                  >
+                    {info.link}
+                  </Link>
+                ) : (
+                  <span>N/A</span>
+                )}
+              </div>
             ))}
           </Card.Content>
           <Separator className="my-6 bg-gray-600" />
-          <Card.Footer className="mt-6">
-            <Link
-              href={liveLink.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <button className="flex items-center gap-2 font-bold mb-3 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">
-                <VscLiveShare />
-                View Live Project
-              </button>
-              <p>
-                <span className="font-semibold">Deployed On:</span>{" "}
-                {data.submissionDate}
-              </p>
-            </Link>
+          <Card.Footer className="mt-6 flex flex-col gap-3">
+            {checkLink && liveLink?.link ? (
+              <Link
+                href={liveLink.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <button className="flex items-center gap-2 font-bold mb-3 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">
+                  <VscLiveShare />
+                  View Live Project
+                </button>
+              </Link>
+            ) : (
+              <span className="text-gray-400">
+                No live project link available
+              </span>
+            )}
+            <span>
+              <span className="font-semibold">Deployed On:</span>{" "}
+              {data.submissionDate}
+            </span>
           </Card.Footer>
         </div>
       </Card>

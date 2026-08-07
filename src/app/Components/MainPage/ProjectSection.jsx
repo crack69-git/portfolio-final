@@ -2,29 +2,26 @@ import { getProjects } from "@/lib/actions/PortfolioGet";
 import { Button, Card, Chip, CloseButton } from "@heroui/react";
 import Link from "next/link";
 import React from "react";
-import { BsFiletypeJson } from "react-icons/bs";
-import { FaGitAlt } from "react-icons/fa";
-import { RiNextjsFill } from "react-icons/ri";
-import { SiBetterauth, SiExpress, SiMongodb } from "react-icons/si";
+import { AiOutlineProject } from "react-icons/ai";
 
 const ProjectSection = async () => {
   const projects = await getProjects();
-  console.log("Projects:", projects);
+
   return (
     <div id="projects" className="w-11/12 mx-auto">
-      <h2 className="text-4xl font-semibold">My Project</h2>
+      <h2 className="text-4xl font-semibold flex items-center gap-2 mb-5">
+        <AiOutlineProject />
+        My Project
+      </h2>
       <div className="flex justify-between items-center mb-5">
         <p className="text-lg max-sm:w-2/3">
           This are the Projects that I have worked on.
         </p>
-        <p className="text-lg underline hover:underline-offset-2 cursor-pointer min-w-20">
-          View All
-        </p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 h-full">
         {projects.map((project) => (
           <div key={project._id}>
-            <Card className="w-full items-stretch md:flex-row">
+            <Card className="w-full items-stretch md:flex-row min-h-full">
               <div className="flex flex-1 flex-col gap-3">
                 <Card.Header className="gap-1">
                   <Card.Title className="pr-8">

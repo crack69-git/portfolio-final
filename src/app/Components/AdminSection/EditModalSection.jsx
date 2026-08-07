@@ -112,7 +112,7 @@ const EditModalSection = ({ item }) => {
                   />
                   <FieldError />
                 </TextField>
-                <RadioGroup defaultValue={item?.secion} name="section">
+                <RadioGroup defaultValue={item?.section} name="section">
                   <Label>Section</Label>
                   <Radio value="Academic">
                     <Radio.Content>

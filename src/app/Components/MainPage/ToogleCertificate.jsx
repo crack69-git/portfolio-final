@@ -1,6 +1,7 @@
 import { getCPCertificates } from "@/lib/actions/PortfolioGet";
 import { Button, Card, CloseButton, Tabs } from "@heroui/react";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import { MdOutlinePreview } from "react-icons/md";
 
@@ -30,10 +31,16 @@ const ToogleCertificate = async () => {
                   {certificate.institute}
                 </span>
               </div>
-              <Button className="w-full sm:w-auto">
-                <MdOutlinePreview />
-                View
-              </Button>
+              <Link
+                href={certificate.certificationImageLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button className="w-full sm:w-auto">
+                  <MdOutlinePreview />
+                  View
+                </Button>
+              </Link>
             </Card.Footer>
           </div>
         </Card>

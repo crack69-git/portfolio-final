@@ -14,6 +14,7 @@ import {
   getOthers,
   getSecurity,
 } from "@/lib/actions/PortfolioGet";
+import { GiStack } from "react-icons/gi";
 
 const TechStackSection = async () => {
   const frontend = await getFrontendSkills();
@@ -27,7 +28,10 @@ const TechStackSection = async () => {
     <div className="bg-gray-900 py-10 mb-10">
       <div className="mt-10 w-11/12 mx-auto">
         <div className="text-center">
-          <h2 className="text-4xl font-semibold mb-3">Tech Stack</h2>
+          <h2 className="text-4xl font-semibold mb-3 flex items-center justify-center gap-2">
+            <GiStack />
+            Tech Stack
+          </h2>
           <p className="max-sm:w-11/12 w-4/5 text-center mx-auto text-lg leading-6 text-gray-300 mb-10">
             This is a showcase of the technologies and tools I use to build
             modern web applications. From frontend frameworks to backend

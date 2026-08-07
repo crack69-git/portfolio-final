@@ -13,6 +13,19 @@ export const getSingleProject = async (id) => {
   return response.json();
 };
 
+export const getLimitStack = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getLimitStack`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
+
 export const getAboutMe = async () => {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_URL}/api/getAboutMe`,
