@@ -6,7 +6,7 @@ const HeroImage = () => {
     <div>
       <ProfileCard
         name="Ashutosh Tanchangya"
-        title="Developer"
+        title="Mern Stack Developer"
         handle="javicodes"
         status="Online"
         contactText="Contact Me"

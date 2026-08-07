@@ -8,7 +8,7 @@ export function PopoverBasic() {
   return (
     <div className="flex items-center gap-4">
       <Popover>
-        <Button variant="secondary" className="text-white min-w-fit w-72">
+        <Button variant="secondary" className="text-white w-fit w-72">
           <MdConnectWithoutContact />
           Get in touch
         </Button>

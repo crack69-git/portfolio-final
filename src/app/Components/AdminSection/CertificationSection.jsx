@@ -15,9 +15,9 @@ const CertificationSection = () => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
-    console.log(data);
+
     const res = await postCertificates(data);
-    console.log(res, "res");
+
     if (res.acknowledged) {
       toast.success("Certification Added Successfully");
       setOpen(false);
@@ -83,7 +83,7 @@ const CertificationSection = () => {
                   />
                   <FieldError />
                 </TextField>
-                <RadioGroup defaultValue="Academic" name="secion">
+                <RadioGroup defaultValue="Academic" name="section">
                   <Label>Section</Label>
                   <Radio value="Academic">
                     <Radio.Content>

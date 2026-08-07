@@ -9,11 +9,15 @@ import CertificationSection from "./Components/MainPage/CertificationSection";
 import EducationQualification from "./Components/MainPage/EducationQualification";
 import HireMeSection from "./Components/MainPage/HireMeSection";
 
+export const metadata = {
+  title: "Ashu-Portfolio",
+  description: "Ashutosh Portfolio",
+};
+
 export default function Home() {
   return (
-    <div className="mt-5">
+    <div className="mt-5 overflow-x-hidden">
       <HeroSection />
-      {/* ✅ Clean IDs without /# */}
       <AboutMeSection id="about-me" />
       <Separator className="my-10" />
       <TechStackSection id="tech-stack" />
@@ -24,7 +28,7 @@ export default function Home() {
       <EducationQualification id="education" />
       <Separator className="my-10" />
       <CertificationSection id="certifications" />
-      <HireMeSection />
+      <HireMeSection id="contact" />
     </div>
   );
 }

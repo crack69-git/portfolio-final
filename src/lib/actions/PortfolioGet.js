@@ -1,5 +1,18 @@
 "use server";
 
+export const getSingleProject = async (id) => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getSingleProjects/${id}`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
+
 export const getAboutMe = async () => {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_URL}/api/getAboutMe`,
@@ -103,6 +116,31 @@ export const getProjects = async () => {
 export const getEducation = async () => {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_URL}/api/getEducation`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
+export const getAcademicCertificates = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getAcademicCertificates`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    },
+  );
+  return response.json();
+};
+
+export const getCPCertificates = async () => {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_URL}/api/getCPCertificates`,
     {
       method: "GET",
       headers: {

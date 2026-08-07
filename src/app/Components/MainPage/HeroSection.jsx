@@ -1,16 +1,20 @@
 import React from "react";
 
-import { FaLinkedin, FaWhatsappSquare } from "react-icons/fa";
+import {
+  FaCloudDownloadAlt,
+  FaLinkedin,
+  FaWhatsappSquare,
+} from "react-icons/fa";
 import { BiLogoGmail } from "react-icons/bi";
 import Link from "next/link";
-import { Chip, Separator } from "@heroui/react";
+import { Button, Chip, Separator } from "@heroui/react";
 
 import HeroImage from "./HeroImage";
 import { getAboutMe } from "@/lib/actions/PortfolioGet";
 
 const HeroSection = async () => {
   const data = await getAboutMe();
-  console.log("About Me Data:", data);
+
   return (
     <div className="w-11/12 mx-auto flex max-[1220px]:flex-col-reverse flex-row justify-center items-center border-b-2 gap-5 py-10">
       <div className="animate__animated animate__fadeInLeft animate__delay-0.5s">
@@ -39,24 +43,28 @@ const HeroSection = async () => {
           {data[0]?.bio}
         </div>
 
-        <div className="flex flex-col max-md:justify-center max-md:items-center gap-1 text-lg mt-8">
+        <div className="flex flex-col  gap-1 text-lg mt-8">
           <Link
             href={`https://mail.google.com/mail/?view=cm&fs=1&to=${data[0]?.gmail}`}
-            className="flex items-center gap-3 text-lg"
+            className="text-lg"
           >
-            <BiLogoGmail />
-            <span>Gmail:</span>
-            <span className="text-blue-300 underline">{data[0]?.gmail}</span>
+            <div className="flex flex-wrap items-center ">
+              <span className="flex  items-center gap-3 text-lg">
+                <BiLogoGmail />
+                Gmail:{" "}
+              </span>
+              <span className="text-blue-300 underline">{data[0]?.gmail}</span>
+            </div>
           </Link>
-          <div className="flex items-center gap-2">
-            <p className="flex items-center gap-3 text-lg">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="flex flex-wrap items-center gap-3 text-lg">
               <FaWhatsappSquare />
               Whatsapp:{" "}
             </p>
             <p>{data[0]?.whatsapp}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="flex items-center gap-3 text-lg">
+            <p className="flex flex-wrap items-center gap-3 text-lg">
               <FaLinkedin />
               LinkedIn:{" "}
             </p>
@@ -69,6 +77,23 @@ const HeroSection = async () => {
               Ashutosh Tanchangya
             </Link>
           </div>
+        </div>
+        <div className="mt-5  ">
+          <Link
+            href={data[0].ResumeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            download
+          >
+            <Button
+              as="a"
+              variant="default"
+              className="rounded-lg animate__animated animate__pulse animate__infinite bg-cyan-800 px-4 py-2 text-white"
+            >
+              <FaCloudDownloadAlt />
+              Download Resume
+            </Button>
+          </Link>
         </div>
       </div>
       <div className="animate__animated animate__zoomIn animate__delay-0.5s">

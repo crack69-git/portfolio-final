@@ -1,0 +1,119 @@
+import { getSingleProject } from "@/lib/actions/PortfolioGet";
+import { Card, Chip, Separator } from "@heroui/react";
+import Link from "next/link";
+import React from "react";
+import { VscLiveShare } from "react-icons/vsc";
+
+const page = async ({ params }) => {
+  const { id } = await params;
+  const data = await getSingleProject(id);
+
+  const liveLink = data.additionalInfo[0];
+  console.log("Live Link:", liveLink);
+  const isValidLink = (link) => {
+    if (!link || typeof link !== "string") return false;
+    try {
+      new URL(link); // throws if invalid
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const checkLink = isValidLink(liveLink?.link) ? true : false;
+  console.log("Check Link:", checkLink);
+
+  return (
+    <div className="w-4/5 mx-auto mt-5 min-h-screen">
+      <Card
+        className="w-full grid max-md:grid-cols-1 grid-cols-3 gap-5"
+        variant="secondary"
+      >
+        <div className="relative min-h-[calc(100vh-100px)] w-full shrink-0 overflow-hidden rounded-2xl sm:h-80 sm:w-full col-span-1">
+          {checkLink ? (
+            <Link
+              href={liveLink?.link}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <button className="flex items-center gap-2 font-bold mb-3 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">
+                <VscLiveShare />
+                View Live Project
+              </button>
+            </Link>
+          ) : (
+            <p className="text-gray-400">No live project link available</p>
+          )}
+        </div>
+        <div className="col-span-2">
+          <Card.Header>
+            <Card.Title>
+              <p className="text-4xl font-bold mb-3">{data.projectName}</p>
+              <div>
+                {data.stacks.map((stack, index) => (
+                  <Chip
+                    key={index}
+                    color="success"
+                    className="mr-2 mb-2 text-sm"
+                  >
+                    {stack}
+                  </Chip>
+                ))}
+              </div>
+            </Card.Title>
+            <Separator className="my-6 bg-gray-600" />
+            <Card.Description className="text-lg mb-6">
+              <div className="mb-3">
+                <p className="font-semibold text-gray-300">Description: </p>
+                <p>{data?.description}</p>
+              </div>
+              <div className="mb-3">
+                <p className="font-semibold text-gray-300">Challenges: </p>
+                <p>{data?.challenges}</p>
+              </div>
+              <div className="mb-3">
+                <p className="font-semibold text-gray-300">
+                  Potential Improvements:{" "}
+                </p>
+                <p>{data?.improvements}</p>
+              </div>
+            </Card.Description>
+          </Card.Header>
+          <Card.Content>
+            {data.additionalInfo.map((info, index) => (
+              <p key={index} className="text-lg font-semibold">
+                {info.name} :{" "}
+                <Link
+                  href={info.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-300 hover:underline"
+                >
+                  {info.link}
+                </Link>
+              </p>
+            ))}
+          </Card.Content>
+          <Separator className="my-6 bg-gray-600" />
+          <Card.Footer className="mt-6">
+            <Link
+              href={liveLink.link}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <button className="flex items-center gap-2 font-bold mb-3 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">
+                <VscLiveShare />
+                View Live Project
+              </button>
+              <p>
+                <span className="font-semibold">Deployed On:</span>{" "}
+                {data.submissionDate}
+              </p>
+            </Link>
+          </Card.Footer>
+        </div>
+      </Card>
+    </div>
+  );
+};
+
+export default page;

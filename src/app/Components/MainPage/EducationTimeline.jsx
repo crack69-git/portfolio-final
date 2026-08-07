@@ -9,60 +9,38 @@ import TimelineDot from "@mui/lab/TimelineDot";
 import Typography from "@mui/material/Typography";
 import { BookOpenText, GraduationCap } from "lucide-react";
 
-export default function CustomizedTimeline() {
+export default function CustomizedTimeline({ educationData }) {
+  console.log("Education Data in Timeline:", educationData);
   return (
     <Timeline position="alternate">
-      <TimelineItem>
-        <TimelineOppositeContent
-          align="right"
-          variant="body2"
-          sx={{
-            color: "white",
-            m: "auto 0",
-          }}
-        >
-          2021 - 2022
-        </TimelineOppositeContent>
-        <TimelineSeparator>
-          <TimelineConnector />
-          <TimelineDot>
-            <BookOpenText />
-          </TimelineDot>
-          <TimelineConnector />
-        </TimelineSeparator>
-        <TimelineContent sx={{ py: "12px", px: 2 }}>
-          <Typography variant="h6" component="span">
-            Higher Secondary School Certificate (HSC)
-          </Typography>
-          <Typography>GPA: 4.08 / 5.00</Typography>
-          <Typography>Khagrachari Govt. College</Typography>
-        </TimelineContent>
-      </TimelineItem>
-      <TimelineItem>
-        <TimelineOppositeContent
-          variant="body2"
-          sx={{
-            color: "white",
-            m: "auto 0",
-          }}
-        >
-          2022 - 2026
-        </TimelineOppositeContent>
-        <TimelineSeparator>
-          <TimelineConnector />
-          <TimelineDot color="primary">
-            <GraduationCap />
-          </TimelineDot>
-          <TimelineConnector />
-        </TimelineSeparator>
-        <TimelineContent sx={{ py: "12px", px: 2 }}>
-          <Typography variant="h6" component="span">
-            Bachelor of Science in Computer Science and Engineering (CSE)
-          </Typography>
-          <Typography>GPA: 3.46 / 4.00</Typography>
-          <Typography>Port City International University</Typography>
-        </TimelineContent>
-      </TimelineItem>
+      {educationData.map((education, index) => (
+        <TimelineItem key={index}>
+          <TimelineOppositeContent
+            align="right"
+            variant="body2"
+            sx={{
+              color: "white",
+              m: "auto 0",
+            }}
+          >
+            {education.dateFrom} - {education.dateTo}
+          </TimelineOppositeContent>
+          <TimelineSeparator>
+            <TimelineConnector />
+            <TimelineDot>
+              <BookOpenText />
+            </TimelineDot>
+            <TimelineConnector />
+          </TimelineSeparator>
+          <TimelineContent sx={{ py: "12px", px: 2 }}>
+            <Typography variant="h6" component="span">
+              {education.education}
+            </Typography>
+            <Typography>GPA/CGPA: {education.score} </Typography>
+            <Typography>{education.institute}</Typography>
+          </TimelineContent>
+        </TimelineItem>
+      ))}
     </Timeline>
   );
 }

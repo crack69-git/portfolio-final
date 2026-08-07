@@ -48,6 +48,8 @@ const PostProject = ({ stack }) => {
     const data = {
       projectName: formData.get("projectName"),
       description: formData.get("description"),
+      challenges: formData.get("challenges"),
+      improvements: formData.get("improvements"),
       submissionDate: formData.get("submissionDate"),
       stacks: formData.getAll("stacks"),
       additionalInfo: extraFields
@@ -96,6 +98,22 @@ const PostProject = ({ stack }) => {
                   <Label>Project Description</Label>
                   <Input
                     placeholder="Enter project description"
+                    className="border border-gray-700"
+                  />
+                  <FieldError />
+                </TextField>
+                <TextField isRequired name="challenges">
+                  <Label>Challenges Faced</Label>
+                  <Input
+                    placeholder="Describe the challenges faced during the project"
+                    className="border border-gray-700"
+                  />
+                  <FieldError />
+                </TextField>
+                <TextField isRequired name="improvements">
+                  <Label>Potential Improvements</Label>
+                  <Input
+                    placeholder="Describe the potential improvements for the project"
                     className="border border-gray-700"
                   />
                   <FieldError />

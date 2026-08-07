@@ -25,6 +25,8 @@ const PatchProject = ({ data }) => {
           <Table.Header>
             <Table.Column isRowHeader>Project Title</Table.Column>
             <Table.Column>Description</Table.Column>
+            <Table.Column>Challenges</Table.Column>
+            <Table.Column>Improvements</Table.Column>
             <Table.Column>Stacks</Table.Column>
             <Table.Column>Links</Table.Column>
             <Table.Column>Submission Date</Table.Column>
@@ -35,6 +37,8 @@ const PatchProject = ({ data }) => {
               <Table.Row key={project._id}>
                 <Table.Cell isRowHeader>{project.projectName}</Table.Cell>
                 <Table.Cell>{project.description}</Table.Cell>
+                <Table.Cell>{project.challenges}</Table.Cell>
+                <Table.Cell>{project.improvements}</Table.Cell>
                 <Table.Cell>
                   {project.stacks.map((stack, index) => (
                     <span key={index}>

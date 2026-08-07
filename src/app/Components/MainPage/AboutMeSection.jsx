@@ -11,9 +11,10 @@ import {
 import StatsCard from "./StatSection";
 import { Separator } from "@heroui/react";
 import Link from "next/link";
-import { getAboutMe } from "@/lib/actions/PortfolioGet";
+import { getAboutMe, getProjects } from "@/lib/actions/PortfolioGet";
 const AboutMeSection = async () => {
   const data = await getAboutMe();
+  const project = await getProjects();
   return (
     <div
       id="about-me"
@@ -27,9 +28,9 @@ const AboutMeSection = async () => {
         className="rounded-lg border"
       />
 
-      <div className="max-[960px]:w-11/12 w-3/5 mx-auto">
+      <div className="w-full max-[960px]:w-11/12 lg:w-3/5 mx-auto">
         <h2 className="text-4xl font-bold mb-4">About Me</h2>
-        <p className="max-sm:text-[16px] text-justify text-lg text-gray-300 ">
+        <p className="max-sm:text-[16px] text-lg text-gray-300 ">
           {data[0]?.description}
         </p>
         <h2 className="max-sm:text-[16px] text-lg font-bold mt-4 my-2">
@@ -56,7 +57,7 @@ const AboutMeSection = async () => {
         <Separator orientation="horizontal" className="my-4 bg-gray-600" />
         <div className="mt-3">
           <h4 className="text-lg font-bold">Programming Profiles:</h4>
-          <p className="flex items-center gap-2">
+          <p className="flex flex-wrap items-center gap-2">
             <SiCodeforces />
             Codeforces:{" "}
             <Link
@@ -70,7 +71,7 @@ const AboutMeSection = async () => {
             </Link>
           </p>
 
-          <p className="flex items-center gap-2">
+          <p className="flex flex-wrap items-center gap-2">
             <SiCodechef />
             CodeChef:{" "}
             <Link
@@ -82,7 +83,7 @@ const AboutMeSection = async () => {
             </Link>
           </p>
         </div>
-        <StatsCard data={data} />
+        <StatsCard data={data} project={project} />
       </div>
     </div>
   );

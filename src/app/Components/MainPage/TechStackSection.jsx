@@ -28,7 +28,7 @@ const TechStackSection = async () => {
       <div className="mt-10 w-11/12 mx-auto">
         <div className="text-center">
           <h2 className="text-4xl font-semibold mb-3">Tech Stack</h2>
-          <p className="max-sm:w-11/12 w-4/5 text-center mx-auto text-lg leading-4 text-gray-300 mb-10">
+          <p className="max-sm:w-11/12 w-4/5 text-center mx-auto text-lg leading-6 text-gray-300 mb-10">
             This is a showcase of the technologies and tools I use to build
             modern web applications. From frontend frameworks to backend
             solutions, I leverage a diverse set of skills to create efficient
@@ -47,7 +47,7 @@ const TechStackSection = async () => {
               edgeSensitivity={14}
               glowColor="40 80 80"
               backgroundColor="#120F17"
-              borderRadius={37}
+              borderRadius={17}
               glowRadius={60}
               glowIntensity={0.8}
               coneSpread={35}
@@ -74,7 +74,7 @@ const TechStackSection = async () => {
               edgeSensitivity={14}
               glowColor="40 80 80"
               backgroundColor="#120F17"
-              borderRadius={37}
+              borderRadius={17}
               glowRadius={60}
               glowIntensity={0.8}
               coneSpread={35}
@@ -101,7 +101,7 @@ const TechStackSection = async () => {
               edgeSensitivity={14}
               glowColor="40 80 80"
               backgroundColor="#120F17"
-              borderRadius={37}
+              borderRadius={17}
               glowRadius={60}
               glowIntensity={0.8}
               coneSpread={35}
@@ -128,7 +128,7 @@ const TechStackSection = async () => {
               edgeSensitivity={14}
               glowColor="40 80 80"
               backgroundColor="#120F17"
-              borderRadius={37}
+              borderRadius={17}
               glowRadius={60}
               glowIntensity={0.8}
               coneSpread={35}
@@ -155,7 +155,7 @@ const TechStackSection = async () => {
               edgeSensitivity={14}
               glowColor="40 80 80"
               backgroundColor="#120F17"
-              borderRadius={37}
+              borderRadius={17}
               glowRadius={60}
               glowIntensity={0.8}
               coneSpread={35}

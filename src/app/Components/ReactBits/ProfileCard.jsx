@@ -455,7 +455,7 @@ const ProfileCardComponent = ({
         <section
           className="grid relative overflow-hidden backface-hidden"
           style={{
-            height: "80svh",
+            height: "70svh",
             maxHeight: "540px",
             aspectRatio: "0.718",
             borderRadius: cardRadius,
@@ -565,8 +565,8 @@ const ProfileCardComponent = ({
                   src={avatarUrl}
                   alt={`${name || "User"} avatar`}
                   loading="lazy"
-                  width={800}
-                  height={800}
+                  width={500}
+                  height={500}
                   style={{
                     transformOrigin: "50% 100%",
 

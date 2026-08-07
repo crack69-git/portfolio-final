@@ -45,23 +45,6 @@ const NavbarSection = async () => {
         <div className="max-[1120px]:hidden flex gap-15 items-center ">
           {links}
         </div>
-        <div>
-          <Link
-            href={res[0].ResumeLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            download
-          >
-            <Button
-              as="a"
-              variant="secondary"
-              className="rounded-lg animate__animated animate__pulse animate__infinite"
-            >
-              <FaCloudDownloadAlt />
-              Download Resume
-            </Button>
-          </Link>
-        </div>
       </div>
     </div>
   );
