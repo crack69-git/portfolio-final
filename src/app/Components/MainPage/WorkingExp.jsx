@@ -14,13 +14,12 @@ const WorkingExp = () => {
       <div className="max-sm:w-11/12 max-lg:w-11/12 w-1/2 text-lg">
         <Card className="max-w-md mx-auto shadow-lg">
           <CardHeader className="flex flex-col items-start gap-1">
-            <h2 className="text-xl font-semibold">
+            <h2 className="max-sm:text-lg text-xl font-semibold">
               Aspiring Full Stack Web Developer
             </h2>
-            <p className="text-sm text-gray-500">Front-end & Back-end</p>
           </CardHeader>
           <div className="p-4">
-            <p className="text-gray-300 leading-relaxed text-justify">
+            <p className="text-gray-300 max-sm:text-sm leading-relaxed text-justify">
               No working experience yet, but I have worked on several projects
               and have gained valuable experience in web development, including
               front-end and back-end development, database management, and

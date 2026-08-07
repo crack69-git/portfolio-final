@@ -7,6 +7,7 @@ import { SlSocialLinkedin } from "react-icons/sl";
 import { ImLinkedin2, ImWhatsapp } from "react-icons/im";
 import { FaFacebookF } from "react-icons/fa";
 import { FcContacts } from "react-icons/fc";
+import { IoMdShareAlt } from "react-icons/io";
 
 export default async function HireMeBanner() {
   const data = await getAboutMe();
@@ -32,11 +33,12 @@ export default async function HireMeBanner() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <p className="flex flex-wrap items-center gap-2 text-lg">
+              <p className="flex items-center gap-2 max-sm:text-sm text-lg">
                 <SiGmail />
                 Gmail:{" "}
-                <span className="text-blue-300 hover:underline">
-                  {data[0]?.gmail}
+                <span className="text-blue-300 hover:underline flex items-center">
+                  tanchangyaashutosh0356
+                  <IoMdShareAlt />
                 </span>
               </p>
             </Link>
@@ -45,11 +47,12 @@ export default async function HireMeBanner() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <p className="flex flex-wrap items-center gap-2 text-lg">
+              <p className="flex items-center gap-2 max-sm:text-sm text-lg">
                 <ImLinkedin2 />
                 Linkedin:{" "}
-                <span className="text-blue-300 hover:underline">
+                <span className="text-blue-300 hover:underline flex items-center">
                   ashutoshtanchangya
+                  <IoMdShareAlt />
                 </span>
               </p>
             </Link>
@@ -58,15 +61,16 @@ export default async function HireMeBanner() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <p className="flex flex-wrap items-center gap-2 text-lg">
+              <p className="flex items-center gap-2 max-sm:text-sm text-lg">
                 <FaFacebookF />
                 Facebook:{" "}
-                <span className="text-blue-300 hover:underline">
+                <span className="text-blue-300 hover:underline flex items-center">
                   Ashutosh Tanchangya
+                  <IoMdShareAlt />
                 </span>
               </p>
             </Link>
-            <p className="flex flex-wrap items-center gap-2 text-lg">
+            <p className="flex items-center gap-2 max-sm:text-sm text-lg">
               <ImWhatsapp />
               Whatsapp: {data[0].whatsapp}
             </p>

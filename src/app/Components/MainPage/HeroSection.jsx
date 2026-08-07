@@ -16,7 +16,7 @@ const HeroSection = async () => {
 
   return (
     <div className="w-11/12 mx-auto flex max-[1220px]:flex-col-reverse flex-row justify-center items-center border-b-2 gap-5 py-10">
-      <div className="animate__animated animate__fadeInLeft animate__delay-0.5s flex flex-col gap-5 max-sm:gap-3 max-sm:w-full max-sm:items-center max-sm:text-center max-md:text-center max-md:items-center max-md:w-full">
+      <div className="animate__animated animate__fadeInLeft animate__delay-0.5s flex flex-col gap-5 max-sm:gap-3 max-sm:w-full max-sm:items-center max-sm:text-center max-md:text-center max-md:items-center max-md:w-full max-lg:text-center max-lg:items-center max-lg:w-full max-xl:text-center max-xl:items-center max-xl:w-full">
         <Chip
           size="lg"
           variant="flat"
