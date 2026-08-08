@@ -16,6 +16,7 @@ import {
   DateField,
   DatePicker,
   Fieldset,
+  TextArea,
 } from "@heroui/react";
 import { postProjects } from "@/lib/actions/portfolioPost";
 import { toast } from "react-toastify";
@@ -96,7 +97,8 @@ const PostProject = ({ stack }) => {
                 {/* Description */}
                 <TextField isRequired name="description">
                   <Label>Project Description</Label>
-                  <Input
+                  <TextArea
+                    rows={4}
                     placeholder="Enter project description"
                     className="border border-gray-700"
                   />
@@ -104,7 +106,7 @@ const PostProject = ({ stack }) => {
                 </TextField>
                 <TextField isRequired name="challenges">
                   <Label>Challenges Faced</Label>
-                  <Input
+                  <TextArea
                     placeholder="Describe the challenges faced during the project"
                     className="border border-gray-700"
                   />
@@ -112,7 +114,7 @@ const PostProject = ({ stack }) => {
                 </TextField>
                 <TextField isRequired name="improvements">
                   <Label>Potential Improvements</Label>
-                  <Input
+                  <TextArea
                     placeholder="Describe the potential improvements for the project"
                     className="border border-gray-700"
                   />

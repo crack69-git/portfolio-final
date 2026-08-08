@@ -80,7 +80,7 @@ const HeroSection = async () => {
         </div>
         <div className="mt-5  ">
           <Link
-            href={data[0].ResumeLink}
+            href={data[0]?.ResumeLink}
             target="_blank"
             rel="noopener noreferrer"
             download

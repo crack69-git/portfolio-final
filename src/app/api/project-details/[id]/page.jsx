@@ -2,6 +2,7 @@ import { getSingleProject } from "@/lib/actions/PortfolioGet";
 import { Card, Chip, Separator } from "@heroui/react";
 import Link from "next/link";
 import React from "react";
+import { RiShareForwardLine } from "react-icons/ri";
 import { VscLiveShare } from "react-icons/vsc";
 
 const page = async ({ params }) => {
@@ -57,27 +58,29 @@ const page = async ({ params }) => {
             </Card.Title>
             <Separator className="my-6 bg-gray-600" />
             <div className="max-sm:text-sm text-lg mb-6 ">
-              <div className="mb-3 leading-4">
+              <div className="mb-3 flex flex-col">
                 <span className="font-semibold text-gray-300">
                   Description:{" "}
                 </span>
-                <span className="max-sm:text-sm text-gray-300 ">
+                <span className="max-sm:text-sm text-gray-400 ">
                   {data?.description}
                 </span>
               </div>
-              <div className="mb-3">
+              <Separator className="my-6 bg-gray-600" />
+              <div className="mb-3 flex flex-col">
                 <span className="font-semibold text-gray-300">
                   Challenges:{" "}
                 </span>
-                <span className="max-sm:text-sm text-gray-300">
+                <span className="max-sm:text-sm text-gray-400">
                   {data?.challenges}
                 </span>
               </div>
-              <div className="mb-3">
+              <Separator className="my-6 bg-gray-600" />
+              <div className="mb-3 flex flex-col">
                 <span className="font-semibold text-gray-300">
                   Potential Improvements:{" "}
                 </span>
-                <span className="max-sm:text-sm text-gray-300">
+                <span className="max-sm:text-sm text-gray-400">
                   {data?.improvements}
                 </span>
               </div>
@@ -85,16 +88,20 @@ const page = async ({ params }) => {
           </Card.Header>
           <Card.Content>
             {data.additionalInfo.map((info, index) => (
-              <div key={index} className="max-sm:text-sm text-lg font-semibold">
+              <div
+                key={index}
+                className="flex items-center gap-1 max-sm:text-sm text-lg font-semibold"
+              >
                 {info.name} :{" "}
                 {info?.link ? (
                   <Link
                     href={info.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-300 hover:underline"
+                    className="text-blue-300 hover:underline flex items-center gap-1"
                   >
                     {info.link}
+                    <RiShareForwardLine />
                   </Link>
                 ) : (
                   <span>N/A</span>
@@ -110,7 +117,7 @@ const page = async ({ params }) => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <button className="flex items-center gap-2 font-bold mb-3 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">
+                <button className="flex items-center gap-2 font-bold mb-3 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition cursor-pointer">
                   <VscLiveShare />
                   View Live Project
                 </button>

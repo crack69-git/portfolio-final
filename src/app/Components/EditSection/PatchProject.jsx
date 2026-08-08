@@ -36,9 +36,15 @@ const PatchProject = ({ data }) => {
             {data?.map((project) => (
               <Table.Row key={project._id}>
                 <Table.Cell isRowHeader>{project.projectName}</Table.Cell>
-                <Table.Cell>{project.description}</Table.Cell>
-                <Table.Cell>{project.challenges}</Table.Cell>
-                <Table.Cell>{project.improvements}</Table.Cell>
+                <Table.Cell>
+                  <p className="line-clamp-4">{project.description}</p>
+                </Table.Cell>
+                <Table.Cell>
+                  <p className="line-clamp-4">{project.challenges}</p>
+                </Table.Cell>
+                <Table.Cell>
+                  <p className="line-clamp-4">{project.improvements}</p>
+                </Table.Cell>
                 <Table.Cell>
                   {project.stacks.map((stack, index) => (
                     <span key={index}>

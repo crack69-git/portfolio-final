@@ -6,8 +6,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "i.ibb.co.com",
-
+        hostname: "ibb.co.com",
         pathname: "/**",
         search: "",
       },
