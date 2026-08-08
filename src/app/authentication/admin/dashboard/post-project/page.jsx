@@ -1,7 +1,6 @@
 import PostProject from "@/app/Components/AdminSection/PostProject";
 import PatchProject from "@/app/Components/EditSection/PatchProject";
 import { getProjects, getStack } from "@/lib/actions/PortfolioGet";
-import { Button, Table } from "@heroui/react";
 import React from "react";
 
 const page = async () => {

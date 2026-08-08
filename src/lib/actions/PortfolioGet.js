@@ -8,6 +8,7 @@ export const getSingleProject = async (id) => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -21,6 +22,7 @@ export const getLimitStack = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -34,6 +36,7 @@ export const getAboutMe = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -45,6 +48,7 @@ export const getStack = async () => {
     headers: {
       "Content-Type": "application/json",
     },
+    cache: "no-store",
   });
   return response.json();
 };
@@ -57,6 +61,7 @@ export const getFrontendSkills = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -70,6 +75,7 @@ export const getBackendSkills = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -83,6 +89,7 @@ export const getDatabase = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -96,6 +103,7 @@ export const getSecurity = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -108,6 +116,7 @@ export const getOthers = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -121,6 +130,7 @@ export const getProjects = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -134,6 +144,7 @@ export const getEducation = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -146,6 +157,7 @@ export const getAcademicCertificates = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -159,6 +171,7 @@ export const getCPCertificates = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();
@@ -173,6 +186,7 @@ export const getCertificates = async () => {
       headers: {
         "Content-Type": "application/json",
       },
+      cache: "no-store",
     },
   );
   return response.json();

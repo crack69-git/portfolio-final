@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { useRouter } from "next/navigation";
 
 const PatchProject = ({ data }) => {
-  console.log(data);
+  console.log("project", data);
   const router = useRouter();
   const handleDeleteProject = async (id) => {
     const res = await deleteProjects(id);
