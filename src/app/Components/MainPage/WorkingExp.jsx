@@ -1,7 +1,7 @@
 import React from "react";
-import CustomizedTimeline from "./TimelineSection";
 import { Card, CardHeader } from "@heroui/react";
-import { MdOutlineHomeWork } from "react-icons/md";
+import { FaCloudDownloadAlt } from "react-icons/fa";
+import Link from "next/link";
 
 const WorkingExp = () => {
   return (
@@ -19,13 +19,45 @@ const WorkingExp = () => {
             </h2>
           </CardHeader>
           <div className="p-4">
-            <p className="text-gray-300 max-sm:text-sm leading-relaxed text-justify">
-              No working experience yet, but I have worked on several projects
-              and have gained valuable experience in web development, including
-              front-end and back-end development, database management, and
-              deployment. I am eager to apply my skills and knowledge in a
-              professional setting and continue to grow as a developer.
-            </p>
+            <Card
+              className="w-full max-w-md mx-auto rounded-xl shadow-lg 
+                 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 
+                 text-white hover:scale-105 transition-transform duration-300"
+            >
+              <CardHeader className="flex flex-col items-center space-y-2">
+                <h2 className="text-2xl font-bold">
+                  No Working Experience Yet
+                </h2>
+              </CardHeader>
+
+              {/* replaced CardBody with div */}
+              <div className="flex flex-col items-center space-y-4 p-6">
+                <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center">
+                  <span className="text-4xl">📄</span>
+                </div>
+
+                <p className="text-center text-sm leading-relaxed">
+                  I am actively seeking opportunities to apply my skills and
+                  grow as a developer. If you have any projects or internships
+                  available, I would love to hear from you!
+                </p>
+
+                <Link
+                  href="/Ashutosh_Tanchangya_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                >
+                  <button
+                    className="px-6 py-2 rounded-lg bg-white text-indigo-600 font-semibold 
+                     shadow hover:bg-indigo-100 transition-colors duration-300 flex items-center gap-2"
+                  >
+                    <FaCloudDownloadAlt />
+                    Download Resume
+                  </button>
+                </Link>
+              </div>
+            </Card>
           </div>
         </Card>
       </div>

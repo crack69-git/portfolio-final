@@ -1,4 +1,5 @@
 import PostAboutMe from "@/app/Components/AdminSection/PostAboutMe";
+import PatchAboutMeSection from "@/app/Components/EditSection/patchAboutMeSection";
 // import PatchAboutMeSection from "@/app/Components/EditSection/patchAboutMeSection";
 import { getAboutMe } from "@/lib/actions/PortfolioGet";
 
@@ -115,7 +116,9 @@ const page = async () => {
                 </span>
               </div>
             </Card.Footer>
-            <div>{/* <PatchAboutMeSection data={data} /> */}</div>
+            <div>
+              <PatchAboutMeSection data={data} />
+            </div>
           </div>
         </Card>
       </div>

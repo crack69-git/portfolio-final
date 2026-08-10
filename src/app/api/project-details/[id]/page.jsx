@@ -59,10 +59,10 @@ const page = async ({ params }) => {
             <Separator className="my-6 bg-gray-600" />
             <div className="max-sm:text-sm text-lg mb-6 ">
               <div className="mb-3 flex flex-col">
-                <span className="font-semibold text-gray-300">
+                <span className="font-semibold text-gray-300 ">
                   Description:{" "}
                 </span>
-                <span className="max-sm:text-sm text-gray-400 ">
+                <span className="max-sm:text-sm text-gray-400 whitespace-pre-wrap [tab-size:4]">
                   {data?.description}
                 </span>
               </div>
@@ -71,7 +71,7 @@ const page = async ({ params }) => {
                 <span className="font-semibold text-gray-300">
                   Challenges:{" "}
                 </span>
-                <span className="max-sm:text-sm text-gray-400">
+                <span className="max-sm:text-sm text-gray-400 whitespace-pre-wrap [tab-size:4]">
                   {data?.challenges}
                 </span>
               </div>
@@ -80,7 +80,7 @@ const page = async ({ params }) => {
                 <span className="font-semibold text-gray-300">
                   Potential Improvements:{" "}
                 </span>
-                <span className="max-sm:text-sm text-gray-400">
+                <span className="max-sm:text-sm text-gray-400 whitespace-pre-wrap [tab-size:4]">
                   {data?.improvements}
                 </span>
               </div>
